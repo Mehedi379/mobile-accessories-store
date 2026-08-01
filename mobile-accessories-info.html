@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- skill:libraries -->
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" integrity="sha384-wHFvAtjmgnkA2PJcMsDaCgdipf7X7YV44X/igbLHpvGiq6T5/PvFKl93grpvtbQT" crossorigin="anonymous"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>lucide.createIcons())</script>
+<!-- /skill:libraries -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Gripzy — About, Contact, FAQ, and store policies." />
+  <meta name="theme-color" content="#141210" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any" />
+  <title>Gripzy | Info & Policies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: oklch(96% 0.008 75); --bg-soft: oklch(93% 0.01 75); --surface: oklch(98.5% 0.006 75); --surface-2: oklch(95% 0.01 75);
+      --text: oklch(20% 0.014 60); --text-soft: oklch(44% 0.014 60); --line: oklch(87% 0.012 70); --line-strong: oklch(78% 0.016 70);
+      --accent: oklch(64% 0.19 34); --accent-deep: oklch(54% 0.19 32); --accent-soft: oklch(90% 0.06 40); --ink: oklch(18% 0.014 60);
+      --success: oklch(64% 0.14 150);
+      --shadow-sm: 0 8px 22px rgba(30,20,12,0.06); --shadow-md: 0 20px 48px rgba(30,20,12,0.1); --shadow-lg: 0 36px 84px rgba(30,20,12,0.14);
+      --container: min(1120px, calc(100vw - 40px)); --ease-out: cubic-bezier(0.16,1,0.3,1); --header-h: 76px;
+    }
+    body.dark {
+      --bg: oklch(16% 0.01 60); --bg-soft: oklch(19% 0.012 60); --surface: oklch(21% 0.013 60); --surface-2: oklch(25% 0.014 60);
+      --text: oklch(94% 0.008 75); --text-soft: oklch(76% 0.012 75); --line: oklch(33% 0.014 60); --line-strong: oklch(42% 0.016 60);
+      --accent: oklch(68% 0.18 36); --accent-deep: oklch(60% 0.18 34); --accent-soft: oklch(30% 0.06 40); --ink: oklch(94% 0.008 75);
+      --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+    }
+    /* ── info page dark mode overrides ── */
+    body.dark .btn-send { background: var(--accent); color: #fff; }
+    body.dark .btn-send:hover { background: var(--accent-deep); }
+    body { margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: var(--text); background: radial-gradient(circle at top right, color-mix(in oklch, var(--accent) 9%, transparent), transparent 26%), linear-gradient(180deg, var(--bg-soft), var(--bg)); -webkit-font-smoothing: antialiased; transition: background 300ms var(--ease-out), color 200ms var(--ease-out); padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+    img { max-width: 100%; display: block; }
+    button, input, textarea, select { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    h1,h2,h3,h4 { margin: 0; text-wrap: balance; }
+    p { margin: 0; color: var(--text-soft); }
+    .serif { font-family: 'Instrument Serif', serif; font-weight: 400; }
+
+    .header { position: sticky; top: 0; z-index: 60; backdrop-filter: blur(14px); background: color-mix(in oklch, var(--bg) 80%, transparent); border-bottom: 1px solid color-mix(in oklch, var(--line) 80%, transparent); }
+    .header-wrap { width: var(--container); margin: 0 auto; min-height: var(--header-h); display: flex; align-items: center; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; cursor: pointer; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; box-shadow: var(--shadow-sm); }
+    .brand small { display: block; font-size: 0.6rem; letter-spacing: 0.22em; color: var(--text-soft); font-weight: 500; text-transform: uppercase; margin-top: 2px; }
+    .brand > span:last-child { display: flex; flex-direction: column; line-height: 1.1; }
+    .header-spacer { flex: 1; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; transition: transform 160ms, border-color 160ms; }
+    .icon-btn:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+
+    .page { width: var(--container); margin: 0 auto; padding-top: 32px; }
+    .page-title { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.03em; margin-bottom: 6px; }
+    .page-title em { font-style: italic; color: var(--accent); }
+    .page-sub { margin-bottom: 26px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .tab { height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text-soft); font-weight: 600; cursor: pointer; transition: all 160ms var(--ease-out); }
+    .tab.active { background: var(--accent-soft); border-color: color-mix(in oklch, var(--accent) 40%, var(--line)); color: var(--text); }
+    .view { display: none; animation: fade 400ms var(--ease-out); }
+    .view.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .prose { max-width: 74ch; }
+    .prose h2 { font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .prose h3 { font-size: 1.1rem; margin: 26px 0 8px; }
+    .prose p { margin-bottom: 14px; }
+    .prose ul { margin: 0 0 16px; padding-left: 22px; color: var(--text-soft); }
+    .prose li { margin-bottom: 8px; }
+    .prose .updated { font-size: 0.84rem; color: var(--text-soft); margin-bottom: 22px; }
+
+    .about-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; align-items: center; margin-bottom: 30px; }
+    .about-hero img { border-radius: 24px; box-shadow: var(--shadow-md); aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+    .about-hero h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 12px; }
+    .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+    .value-card { padding: 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+    .value-card i { color: var(--accent-deep); margin-bottom: 10px; }
+    .value-card strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .value-card p { font-size: 0.9rem; }
+    .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
+    .stat { padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-align: center; }
+    .stat strong { display: block; font-size: 1.8rem; letter-spacing: -0.02em; }
+    .stat span { font-size: 0.82rem; color: var(--text-soft); }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    .card { border-radius: 22px; background: var(--surface); border: 1px solid var(--line); padding: 26px; box-shadow: var(--shadow-sm); }
+    .contact-line { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid color-mix(in oklch, var(--line) 60%, transparent); }
+    .contact-line:last-child { border-bottom: 0; }
+    .contact-line .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-deep); display: grid; place-items: center; flex: 0 0 auto; }
+    .contact-line strong { display: block; font-size: 0.95rem; }
+    .contact-line span { font-size: 0.86rem; color: var(--text-soft); }
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.82rem; color: var(--text-soft); font-weight: 500; }
+    .field input, .field textarea { border-radius: 13px; border: 1px solid var(--line); background: var(--surface-2); padding: 12px 14px; color: var(--text); outline: none; transition: border-color 160ms, box-shadow 160ms; }
+    .field input { height: 48px; }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field input:focus-visible, .field textarea:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 20%, transparent); }
+    .btn-send { height: 50px; padding: 0 26px; border-radius: 13px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; font-weight: 700; cursor: pointer; transition: transform 160ms; }
+    .btn-send:hover { transform: translateY(-1px); }
+
+    .faq-list { max-width: 76ch; display: grid; gap: 10px; }
+    .faq { border-radius: 16px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+    .faq-q { width: 100%; text-align: left; background: none; border: 0; padding: 18px 20px; font-size: 1rem; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q i { transition: transform 240ms var(--ease-out); flex: 0 0 auto; color: var(--text-soft); }
+    .faq.open .faq-q i { transform: rotate(180deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 300ms var(--ease-out); }
+    .faq.open .faq-a { max-height: 600px; }
+    .faq-a p { padding: 0 20px 18px; }
+
+    .toast-stack { position: fixed; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: grid; gap: 10px; }
+    .toast { min-width: 240px; max-width: 340px; padding: 13px 15px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-md); display: flex; gap: 10px; align-items: center; transform: translateY(12px); opacity: 0; animation: toastIn 300ms var(--ease-out) forwards; }
+
+    @media (max-width: 900px) { .about-hero, .contact-grid { grid-template-columns: 1fr; } .value-grid { grid-template-columns: 1fr; } .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 760px) { :root { --container: min(100vw - 20px, 1120px); --header-h: 76px; } .brand small { display: none; } .toast-stack { right: 12px; left: 12px; } .toast { max-width: none; } .icon-btn { width: 44px; height: 44px; border-radius: 10px; } }
+    @media (max-width: 420px) { .stat-strip { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+    @keyframes toastIn { to { opacity: 1; transform: translateY(0); } }
+  
+    /* ── Legacy WebView fallback (Telegram in-app browser, older Android WebView) ── */
+    @supports not (background: color-mix(in oklch, red 50%, transparent)) {
+      :root {
+        --bg: #f7f5f0; --bg-soft: #efebe3; --surface: #fcfbf9; --surface-2: #f1efea;
+        --text: #2b241e; --text-soft: #6f645c; --line: #e4e0d8; --line-strong: #ccc6bc;
+        --accent: #e0532a; --accent-deep: #bd3d1d; --accent-soft: #f9e2d2; --ink: #26201a;
+        --success: #2db571; --danger: #d53a2b;
+        --btn-bg: #26201a; --btn-text: #f7f5f0;
+      }
+      body.dark {
+        --bg: #16130f; --bg-soft: #1a1612; --surface: #211d18; --surface-2: #292420;
+        --text: #f1eee7; --text-soft: #b5aea3; --line: #39332c; --line-strong: #494238;
+        --accent: #ff6b3d; --accent-deep: #ef4e26; --accent-soft: #3a251a; --ink: #f1eee7;
+        --success: #3ec37f; --danger: #e5483a;
+        --btn-bg: #dbd7cf; --btn-text: #16130f;
+      }
+      body { background: var(--bg); }
+      .header { background: rgba(247,245,240,0.85); border-bottom: 1px solid rgba(228,224,216,0.8); }
+      body.dark .header { background: rgba(22,19,15,0.85); border-bottom-color: rgba(57,51,44,0.8); }
+      .tab.active { background: #f9e2d2; border-color: #e8b0a0; }
+      body.dark .tab.active { background: #3a251a; border-color: #5d3a33; }
+      .contact-line { border-bottom-color: rgba(0,0,0,0.08); }
+      .field input:focus-visible, .field textarea:focus-visible, .cdrop-trigger:focus-visible {
+        box-shadow: 0 0 0 3px rgba(224,83,42,0.22);
+      }
+      .toast, .bottom-bar, .slide-panel { background: #fcfbf9; }
+      body.dark .toast, body.dark .bottom-bar, body.dark .slide-panel { background: #211d18; }
+      .product-card:hover { border-color: #e8b0a0; }
+      .stock-pill.in { background: #dff4e8; }
+      .stock-pill.low { background: #f9e0da; }
+      .stock-pill.out { background: #f1efea; }
+      body.dark .stock-pill.in { background: #1e3329; }
+      body.dark .stock-pill.low { background: #37201c; }
+      body.dark .stock-pill.out { background: #292420; }
+    }
+  
+    /* ── Legacy env() fallback (old WebViews lack env(safe-area-inset-bottom)) ── */
+    @supports not (bottom: env(safe-area-inset-bottom)) {
+      body { padding-bottom: 88px; }
+      .bottom-bar { bottom: 12px; }
+      .toast-stack { bottom: 100px; }
+      .detail-body, .checkout-body { padding: 32px 0 60px; }
+      .checkout-sticky.scrolled { padding: 12px 16px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-wrap">
+      <a class="brand" id="brandLink"><span class="brand-mark"><img src="logo.jpg" alt="Gripzy logo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></span><span>Gripzy<small>Info & Policies</small></span></a>
+      <span class="header-spacer"></span>
+      <button class="icon-btn" id="searchLink" aria-label="Search"><i data-lucide="search"></i></button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i data-lucide="moon-star"></i></button>
+      <button class="icon-btn" id="accountLink" aria-label="Account"><i data-lucide="user-round"></i></button>
+      <button class="icon-btn" id="goStore" aria-label="Store"><i data-lucide="store"></i></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Help &amp; <em>info</em></h1>
+    <p class="page-sub">Everything about the store: who we are, how to reach us, and the policies that protect your purchase.</p>
+    <div class="tabs">
+      <button class="tab active" data-view="about">About</button>
+      <button class="tab" data-view="contact">Contact</button>
+      <button class="tab" data-view="faq">FAQ</button>
+      <button class="tab" data-view="shipping">Shipping</button>
+      <button class="tab" data-view="refund">Refund</button>
+      <button class="tab" data-view="privacy">Privacy</button>
+      <button class="tab" data-view="terms">Terms</button>
+    </div>
+
+    <section class="view active" id="view-about">
+      <div class="about-hero">
+        <div><h2>Premium mobile gear, without the markup drama.</h2><p>Gripzy started with one frustration: great phone accessories were either overpriced or cheaply made. We fixed that. Every charger, cable, case, and earbud in our lineup is tested for real daily use, backed by warranty, and priced to feel fair.</p><p style="margin-top:12px;">Today we ship to thousands of customers who just want their setup to feel clean, fast, and reliable.</p></div>
+        <img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?auto=format&fit=crop&w=900&q=80" alt="Gripzy premium mobile gear flat lay">
+      </div>
+      <div class="value-grid">
+        <div class="value-card"><i data-lucide="gem"></i><strong>Quality first</strong><p>Every product is tested before it earns a spot in the catalog.</p></div>
+        <div class="value-card"><i data-lucide="truck"></i><strong>Fast delivery</strong><p>Most in-stock orders ship within 24 hours.</p></div>
+        <div class="value-card"><i data-lucide="shield-check"></i><strong>Real warranty</strong><p>2-year coverage on charging gear, no fine-print games.</p></div>
+      </div>
+      <div class="stat-strip">
+        <div class="stat"><strong>120k+</strong><span>Orders shipped</span></div>
+        <div class="stat"><strong>4.9★</strong><span>Average rating</span></div>
+        <div class="stat"><strong>60+</strong><span>Products</span></div>
+        <div class="stat"><strong>2yr</strong><span>Warranty</span></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-contact">
+      <div class="contact-grid">
+        <div class="card">
+          <h3 style="font-size:1.2rem;margin-bottom:8px;">Get in touch</h3>
+          <p style="margin-bottom:10px;">Questions about an order, a product, or a return? We usually reply within a few hours.</p>
+          <div class="contact-line"><span class="ico"><i data-lucide="mail"></i></span><div><strong>Email</strong><span id="cEmailVal">support@gripzy.com</span></div></div>
+          <div class="contact-line"><span class="ico"><i data-lucide="phone"></i></span><div><strong>Phone</strong><span id="cPhoneVal">+1 (800) 555-0192</span></div></div>
+          <div class="contact-line"><span class="ico"><i data-lucide="message-circle"></i></span><div><strong>Live chat</strong><span id="cHoursVal">Daily, 9am to 9pm</span></div></div>
+          <div class="contact-line"><span class="ico"><i data-lucide="map-pin"></i></span><div><strong>Address</strong><span id="cAddrVal">Gulshan Avenue, Dhaka 1212, Bangladesh</span></div></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.2rem;margin-bottom:16px;">Send a message</h3>
+          <form id="contactForm">
+            <div class="field"><label for="cName">Name</label><input id="cName" type="text" placeholder="Your name" required></div>
+            <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" placeholder="you@email.com" required></div>
+            <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" placeholder="How can we help?" required></textarea></div>
+            <button class="btn-send" type="submit">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-faq"><div class="faq-list" id="faqList"></div></section>
+
+    <section class="view" id="view-shipping"><div class="prose"><h2>Shipping policy</h2><p class="updated">Last updated: July 2026</p><p>We want your gear in your hands fast, with no surprises at checkout.</p><h3>Processing time</h3><p>In-stock orders are packed and dispatched within 24 hours on business days. Orders placed on weekends ship the next working day.</p><h3>Delivery options</h3><ul><li><strong>Standard (3-5 days):</strong> Free on orders over $40, otherwise $6.</li><li><strong>Express (1-2 days):</strong> $12, priority dispatch.</li><li><strong>Store pickup:</strong> Free, ready in about 2 hours.</li></ul><h3>Tracking</h3><p>You'll get a tracking link by email the moment your order ships. You can also track any order from the Account page using your order number or email.</p><h3>International</h3><p>We ship to select countries. Duties and import taxes, where applicable, are the responsibility of the customer.</p></div></section>
+
+    <section class="view" id="view-refund"><div class="prose"><h2>Refund &amp; return policy</h2><p class="updated">Last updated: July 2026</p><p>If something isn't right, we make returns simple.</p><h3>30-day returns</h3><p>You can return most items within 30 days of delivery for a full refund, as long as they're in original condition with packaging.</p><h3>How to return</h3><ul><li>Start a return from your Account page or contact support.</li><li>We'll email you a prepaid return label.</li><li>Drop off the package, and your refund is issued within 5-7 business days of us receiving it.</li></ul><h3>Warranty claims</h3><p>Charging gear carries a 2-year warranty. Defective items are replaced free of charge, no return shipping cost to you.</p><h3>Non-returnable</h3><p>For hygiene reasons, opened earbuds and used screen protectors can't be returned unless faulty.</p></div></section>
+
+    <section class="view" id="view-privacy"><div class="prose"><h2>Privacy policy</h2><p class="updated">Last updated: July 2026</p><p>Your data stays yours. Here's exactly what we collect and why.</p><h3>What we collect</h3><ul><li>Contact and shipping details you provide at checkout.</li><li>Order history so you can track and reorder.</li><li>Basic analytics to improve the store experience.</li></ul><h3>How we use it</h3><p>Only to process orders, provide support, and send updates you opted into. We never sell your personal data to third parties.</p><h3>Cookies</h3><p>We use essential cookies for cart and login, plus optional analytics cookies you can decline.</p><h3>Your rights</h3><p>You can request access to, correction of, or deletion of your data anytime by emailing support@gripzy.com.</p></div></section>
+
+    <section class="view" id="view-terms"><div class="prose"><h2>Terms &amp; conditions</h2><p class="updated">Last updated: July 2026</p><p>By using this store, you agree to the terms below.</p><h3>Orders</h3><p>All orders are subject to acceptance and product availability. We reserve the right to cancel an order if a pricing or stock error occurs, with a full refund.</p><h3>Pricing</h3><p>Prices are shown in the store currency and may change without notice. Promotional discounts apply only while active.</p><h3>Accounts</h3><p>You're responsible for keeping your account details accurate and secure.</p><h3>Liability</h3><p>Products are covered by their stated warranty. Beyond that, our liability is limited to the value of the purchased item.</p><h3>Contact</h3><p>Questions about these terms? Reach us at support@gripzy.com.</p></div></section>
+  </main>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- 🔥 Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-data-service.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const PAGES_KEY = 'ma-pages';
+    const PAGE_ID = 'info';
+    const FILE_NAMES = {
+      store: 'mobile-accessories-catalog.html',
+      account: 'mobile-accessories-account.html',
+      search: 'mobile-accessories-search.html',
+      info: 'mobile-accessories-info.html',
+      admin: 'mobile-accessories-admin.html'
+    };
+    function pageMap() { try { return { ...FILE_NAMES, ...(JSON.parse(localStorage.getItem(MobileAccessories.KEYS.PAGES) || '{}')) }; } catch { return { ...FILE_NAMES }; } }
+    (function () { const m = pageMap(); m[PAGE_ID] = location.pathname; localStorage.setItem(MobileAccessories.KEYS.PAGES, JSON.stringify(m)); })();
+    function go(id, hash) { const url = pageMap()[id] || FILE_NAMES[id]; location.href = hash ? url + hash : url; }
+
+    const $ = MobileAccessories.$;
+    const esc = MobileAccessories.escapeHtml;
+    const settings = MobileAccessories.loadSettings();
+    if (settings.supportEmail) $('cEmailVal').textContent = settings.supportEmail;
+    if (settings.supportPhone) $('cPhoneVal').textContent = settings.supportPhone;
+    if (settings.address) $('cAddrVal').textContent = settings.address;
+    if (settings.storeHours) $('cHoursVal').textContent = settings.storeHours;
+
+    const faqs = [
+      { q: 'How fast will my order arrive?', a: 'In-stock orders ship within 24 hours. Standard delivery takes 3-5 days, express is 1-2 days.' },
+      { q: 'Do you offer a warranty?', a: 'Yes. All charging gear (chargers, cables, power banks) carries a 2-year warranty. Defective units are replaced free.' },
+      { q: 'Can I return a product?', a: 'Absolutely. You have 30 days from delivery to return most items in original condition for a full refund.' },
+      { q: 'How do I track my order?', a: 'You get a tracking link by email when it ships, and you can track any order from the Account page using your order number or email.' },
+      { q: 'What payment methods do you accept?', a: 'Credit/debit cards, cash on delivery, and mobile wallets like bKash, Nagad, and Apple Pay.' },
+      { q: 'Do you ship internationally?', a: 'Yes, to select countries. Any import duties are the customer’s responsibility.' }
+    ];
+    function toast(msg, icon = 'check-circle-2') { MobileAccessories.toast(msg, icon); }
+    function renderFaq() { $('faqList').innerHTML = faqs.map((f, i) => `<div class="faq" data-i="${i}"><button class="faq-q" onclick="toggleFaq(${i})">${f.q} <i data-lucide="chevron-down" style="width:20px;height:20px;"></i></button><div class="faq-a"><p>${f.a}</p></div></div>`).join(''); lucide.createIcons(); }
+    function toggleFaq(i) { document.querySelector(`.faq[data-i="${i}"]`).classList.toggle('open'); }
+    function switchView(v) { document.querySelectorAll('.view').forEach(x => x.classList.remove('active')); document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === v)); $(`view-${v}`).classList.add('active'); history.replaceState(null, '', `#${v}`); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
+    $('goStore').addEventListener('click', () => go('store'));
+    $('brandLink').addEventListener('click', () => go('store'));
+    $('brandLink').style.cursor = 'pointer';
+    $('searchLink').addEventListener('click', () => go('search'));
+    $('accountLink').addEventListener('click', () => go('account'));
+    $('themeToggle').addEventListener('click', MobileAccessories.toggleTheme);
+    $('contactForm').addEventListener('submit', e => { e.preventDefault(); e.target.reset(); toast('Message sent. We’ll reply soon.'); });
+
+    window.toggleFaq = toggleFaq;
+    MobileAccessories.applyTheme();
+    renderFaq();
+    const hash = location.hash.replace('#', ''); if (['about','contact','faq','shipping','refund','privacy','terms'].includes(hash)) switchView(hash);
+    lucide.createIcons();
+  </script>
+</body>
+</html>

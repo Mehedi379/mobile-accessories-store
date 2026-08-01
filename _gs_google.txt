@@ -1,0 +1,7 @@
+.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              Continue with Google
+            </button>
+            <div class="divider-or">or fill manually</div>
+          </div>
+          <form id="accountForm">
+            <div class="field"><label for="accFirst">First na

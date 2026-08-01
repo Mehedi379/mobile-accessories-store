@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- skill:libraries -->
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" integrity="sha384-wHFvAtjmgnkA2PJcMsDaCgdipf7X7YV44X/igbLHpvGiq6T5/PvFKl93grpvtbQT" crossorigin="anonymous"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>lucide.createIcons())</script>
+<!-- /skill:libraries -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Search Gripzy — find chargers, earbuds, cases, cables and more." />
+  <meta name="theme-color" content="#141210" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any" />
+  <title>Gripzy | Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: oklch(96% 0.008 75); --surface: oklch(98.5% 0.006 75); --surface-2: oklch(95% 0.01 75);
+      --text: oklch(20% 0.014 60); --text-soft: oklch(44% 0.014 60); --line: oklch(87% 0.012 70); --line-strong: oklch(78% 0.016 70);
+      --accent: oklch(64% 0.19 34); --accent-deep: oklch(54% 0.19 32); --accent-soft: oklch(90% 0.06 40); --ink: oklch(18% 0.014 60);
+      --success: oklch(64% 0.14 150); --danger: oklch(58% 0.19 26);
+      --shadow-sm: 0 8px 22px rgba(30,20,12,0.06); --shadow-md: 0 20px 48px rgba(30,20,12,0.1); --shadow-lg: 0 36px 84px rgba(30,20,12,0.14);
+      --container: min(1260px, calc(100vw - 32px)); --ease-out: cubic-bezier(0.16,1,0.3,1); --ease-soft: cubic-bezier(0.22,1,0.36,1); --header-h: 76px;
+      --btn-bg: oklch(18% 0.014 60); --btn-text: oklch(96% 0.006 75);
+    }
+    body.dark {
+      --bg: oklch(16% 0.01 60); --surface: oklch(21% 0.013 60); --surface-2: oklch(25% 0.014 60);
+      --text: oklch(94% 0.008 75); --text-soft: oklch(76% 0.012 75); --line: oklch(33% 0.014 60); --line-strong: oklch(42% 0.016 60);
+      --accent: oklch(68% 0.18 36); --accent-deep: oklch(60% 0.18 34); --accent-soft: oklch(30% 0.06 40); --ink: oklch(94% 0.008 75);
+      --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+      --btn-bg: oklch(86% 0.008 75); --btn-text: oklch(16% 0.01 60);
+    }
+    body.dark .add-cart:hover { background: var(--accent-deep); color: #fff; }
+    body.dark .add-cart.added { background: var(--success); color: #fff; }
+    * { box-sizing: border-box; }
+    html { overflow-x: clip; }
+    html.cart-open, body.cart-open { overflow: hidden; overscroll-behavior: contain; touch-action: none; }
+    .cart-list, .drawer-body, .page-layer { touch-action: pan-y; }
+    body { margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; transition: background 300ms var(--ease-out), color 200ms var(--ease-out); padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+    img { max-width: 100%; display: block; }
+    button, input, select { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    h1,h2,h3 { margin: 0; }
+    p { margin: 0; color: var(--text-soft); }
+
+    .header { position: sticky; top: 0; z-index: 60; backdrop-filter: blur(14px); background: color-mix(in oklch, var(--bg) 80%, transparent); border-bottom: 1px solid color-mix(in oklch, var(--line) 80%, transparent); }
+    .header-wrap { width: var(--container); margin: 0 auto; min-height: var(--header-h); display: flex; align-items: center; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; cursor: pointer; min-width: 0; }
+    .brand span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; box-shadow: var(--shadow-sm); flex-shrink: 0; }
+    .brand small { display: block; font-size: 0.6rem; letter-spacing: 0.22em; color: var(--text-soft); font-weight: 500; text-transform: uppercase; margin-top: 2px; }
+    .brand > span:last-child { display: flex; flex-direction: column; line-height: 1.1; }
+    .header-spacer { flex: 1; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; transition: transform 160ms, border-color 160ms; flex-shrink: 0; }
+    .icon-btn:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+    .head-badge { position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px; border-radius: 999px; display: grid; place-items: center; padding: 0 5px; font-size: 0.66rem; font-weight: 700; background: var(--accent); color: #fff; }
+
+    .page { width: var(--container); margin: 0 auto; padding-top: 30px; }
+    .search-hero { margin-bottom: 22px; }
+    .search-hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.03em; margin-bottom: 14px; }
+    .search-box { position: relative; max-width: 640px; }
+    .search-box input { width: 100%; height: 58px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); padding: 0 18px 0 52px; color: var(--text); outline: none; font-size: 1.05rem; box-shadow: var(--shadow-sm); transition: border-color 160ms, box-shadow 160ms; }
+    .search-box input:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 18%, transparent); }
+    .search-box .s-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-soft); }
+    .search-box .s-clear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--text-soft); cursor: pointer; display: none; place-items: center; }
+    .search-box .s-clear.show { display: grid; }
+    .suggest-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .suggest-row .label { font-size: 0.84rem; color: var(--text-soft); align-self: center; margin-right: 4px; }
+    .chip { height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text-soft); font-weight: 500; cursor: pointer; transition: all 160ms var(--ease-soft); }
+    .chip:hover, .chip.active { background: var(--accent-soft); border-color: color-mix(in oklch, var(--accent) 40%, var(--line)); color: var(--text); }
+
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 22px 0 18px; flex-wrap: wrap; }
+    .toolbar .meta { font-size: 0.95rem; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .toolbar .meta strong { color: var(--text); }
+    .toolbar select { height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); padding: 0 16px; color: var(--text); outline: none; cursor: pointer; }
+    /* ── Custom dropdown (device-friendly, consistent with catalog) ── */
+    .cdrop { position: relative; }
+    .cdrop-trigger { height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); padding: 0 36px 0 14px; color: var(--text); font-size: 0.9rem; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 8px; transition: border-color 160ms; position: relative; user-select: none; }
+    .cdrop-trigger:hover { border-color: var(--line-strong); }
+    .cdrop-trigger:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 20%, transparent); outline: none; }
+    .cdrop-trigger .cdrop-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cdrop-arrow { flex: 0 0 auto; color: var(--text-soft); transition: transform 180ms var(--ease-soft); }
+    .cdrop.open .cdrop-arrow { transform: rotate(180deg); }
+    .cdrop-panel { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 81; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-md); overflow: hidden; display: none; max-height: min(320px, 40vh); overflow-y: auto; }
+    .cdrop.open .cdrop-panel { display: block; }
+    .cdrop-opt { width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-bottom: 1px solid color-mix(in oklch, var(--line) 50%, transparent); background: none; color: var(--text); font-size: 0.92rem; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: background 120ms, color 120ms; }
+    .cdrop-opt:last-child { border-bottom: 0; }
+    .cdrop-opt:hover { background: var(--accent-soft); }
+    .cdrop-opt.sel { background: var(--accent-soft); color: var(--accent-deep); font-weight: 600; }
+    @media (max-width: 760px) {
+      .cdrop-trigger { height: 38px; font-size: 0.85rem; padding: 0 32px 0 12px; }
+      .cdrop-opt { min-height: 52px; padding: 14px 14px; font-size: 1rem; }
+    }
+
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .product-card { border-radius: 22px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: transform 240ms var(--ease-out), box-shadow 240ms, border-color 240ms; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: color-mix(in oklch, var(--accent) 30%, var(--line)); }
+    .product-media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--surface-2); cursor: pointer; }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 520ms var(--ease-out); }
+    .product-card:hover .product-media img { transform: scale(1.07); }
+    .badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .stock-pill { padding: 6px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .stock-pill.in { background: color-mix(in oklch, var(--success) 18%, var(--surface)); color: var(--text); }
+    .stock-pill.low { background: color-mix(in oklch, var(--danger) 18%, var(--surface)); color: var(--text); }
+    .stock-pill.out { background: color-mix(in oklch, var(--text-soft) 8%, var(--surface)); color: var(--text-soft); }
+    body.dark .stock-pill.in  { background: oklch(28% 0.05 150); color: oklch(80% 0.12 150); }
+    body.dark .stock-pill.low { background: oklch(28% 0.05 26);  color: oklch(80% 0.15 26);  }
+    body.dark .stock-pill.out { background: oklch(25% 0.02 60);  color: oklch(60% 0.02 60);  }
+    .badge { padding: 6px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: var(--accent); color: #fff; }
+    .product-info { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .product-info small { text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-soft); font-size: 0.7rem; }
+    .product-info h3 { font-size: 1rem; line-height: 1.25; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .product-info h3:hover { color: var(--accent-deep); }
+    .cat-tag { font-size: 0.72rem; color: var(--accent-deep); }
+    .rating { color: var(--accent-deep); font-size: 0.8rem; }
+    .price-row { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+    .price-row strong { font-size: 1.1rem; }
+    .price-row s { color: var(--text-soft); font-size: 0.9rem; }
+    /* ── Card color swatches (consistent with catalog) ── */
+    .card-colors { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+    .card-colors .c-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); cursor: pointer; transition: transform 180ms var(--ease-soft), border-color 180ms, box-shadow 180ms; flex-shrink: 0; display: block; }
+    .card-colors .c-dot:hover { transform: scale(1.25); border-color: var(--text-soft); }
+    .card-colors .c-dot.active { transform: scale(1.25); border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in oklch, var(--accent) 25%, transparent), inset 0 0 0 1.5px white; }
+    .card-colors .c-dot.more { font-size: 0.6rem; font-weight: 700; color: var(--text-soft); background: var(--surface-2); display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; }
+    .card-colors .c-dot.more:hover { background: var(--accent-soft); color: var(--accent-deep); }
+    .product-media.color-selected { box-shadow: inset 0 0 0 3px var(--color-tint, var(--accent)); transition: box-shadow 180ms var(--ease-soft); }
+    .product-media.color-selected::after { content: ''; position: absolute; inset: 0; background: var(--color-tint, transparent); opacity: 0.06; pointer-events: none; transition: opacity 180ms; }
+    @media (max-width: 760px) {
+      .card-colors .c-dot { width: 16px; height: 16px; }
+    }
+    .add-cart { height: 44px; border-radius: 12px; border: 0; background: var(--btn-bg); color: var(--btn-text); font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 160ms, background 160ms; margin-top: 4px; }
+    .add-cart:hover { transform: translateY(-2px); background: var(--accent-deep); }
+    .add-cart.added { background: var(--success); transform: scale(0.96); transition: all 200ms var(--ease-soft); }
+    mark { background: color-mix(in oklch, var(--accent) 30%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+    .empty { min-height: 40vh; display: grid; place-items: center; text-align: center; padding: 30px; }
+    .empty .ico { width: 78px; height: 78px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; margin: 0 auto 16px; color: var(--text-soft); }
+    .empty h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .empty .btn { margin-top: 16px; height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; font-weight: 700; cursor: pointer; }
+
+    .toast-stack { position: fixed; right: 16px; bottom: calc(90px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: grid; gap: 10px; }
+    .toast { min-width: 240px; max-width: 340px; padding: 13px 15px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-md); display: flex; gap: 10px; align-items: center; transform: translateY(12px); opacity: 0; animation: toastIn 300ms var(--ease-out) forwards; }
+
+    .bottom-bar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 95; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px; border-radius: 20px; background: color-mix(in oklch, var(--surface) 94%, transparent); border: 1px solid var(--line); backdrop-filter: blur(18px); box-shadow: var(--shadow-md); }
+    .bottom-bar button { min-height: 52px; border: 0; border-radius: 14px; background: transparent; color: var(--text); display: grid; gap: 4px; place-items: center; font-size: 0.76rem; font-weight: 600; cursor: pointer; position: relative; transition: background 160ms, color 160ms; }
+    .bottom-bar button svg { width: 22px; height: 22px; }
+    .bottom-bar button:hover { color: var(--accent-deep); }
+    .bottom-bar .cart-action { background: var(--btn-bg); color: var(--btn-text); }
+    .bottom-bar .cart-action:hover { color: var(--btn-text); }
+    .badge-mini { position: absolute; top: 4px; right: calc(50% - 22px); min-width: 17px; height: 17px; border-radius: 999px; display: grid; place-items: center; padding: 0 4px; font-size: 0.6rem; font-weight: 700; background: var(--accent); color: #fff; }
+
+    @media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 760px) {
+      :root { --container: min(100vw - 20px, 1260px); --header-h: 64px; }
+      .brand small { display: none; }
+      .header-wrap { gap: 10px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .product-card { border-radius: 14px; }
+      .product-media { aspect-ratio: 4/3; }
+      .badges { top: 8px; left: 8px; }
+      .badge { padding: 4px 8px; font-size: 0.64rem; }
+      .product-info { padding: 10px; gap: 4px; }
+      .product-info small { font-size: 0.62rem; }
+      .product-info h3 { font-size: 0.84rem; }
+      .rating { font-size: 0.72rem; }
+      .price-row strong { font-size: 0.95rem; }
+      .price-row s { font-size: 0.78rem; }
+      .add-cart { height: 38px; font-size: 0.82rem; border-radius: 10px; gap: 6px; }
+      .add-cart svg { width: 14px; height: 14px; }
+      .search-hero h1 { font-size: 1.5rem; margin-bottom: 10px; }
+      .search-box input { height: 50px; font-size: 1rem; }
+      .chip { height: 38px; padding: 0 12px; font-size: 0.85rem; }
+      .suggest-row { gap: 8px; margin-top: 12px; }
+      .toolbar { margin: 16px 0 12px; }
+      .toolbar .meta { font-size: 0.85rem; }
+      .toolbar select { height: 38px; padding: 0 12px; font-size: 0.85rem; }
+      .toast-stack { right: 12px; left: 12px; }
+      .toast { max-width: none; }
+      .icon-btn { width: 40px; height: 40px; border-radius: 10px; }
+      .icon-btn svg { width: 18px; height: 18px; }
+      .bottom-bar button { font-size: 0.68rem; min-height: 48px; gap: 2px; }
+      .bottom-bar button svg { width: 20px; height: 20px; }
+    }
+    @media (max-width: 420px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+    /* ── Firebase Loading Overlay ── */
+    .fb-loader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: var(--bg); color: var(--text-soft); transition: opacity 350ms ease-out, visibility 350ms ease-out; }
+    .fb-loader.fb-fade { opacity: 0; visibility: hidden; pointer-events: none; }
+    /* ── Real Flower Loader ── */
+    .fb-premium { display: block; margin: 0 auto; width: min(80px, 20vw); height: auto; }
+    .fb-premium .f-sway { animation: fSway 3s ease-in-out infinite; transform-origin: 60px 60px; }
+    .fb-premium .f-petals-outer { animation: fSpin 6s linear infinite; transform-origin: 60px 60px; }
+    .fb-premium .f-petals-inner { animation: fSpinRev 5s linear infinite; transform-origin: 60px 60px; }
+    .fb-premium .f-petal { animation: fBloom 3s ease-in-out infinite; transform-origin: 60px 48px; }
+    .fb-premium .f-petal-sm { animation: fBloom 2.4s ease-in-out infinite; transform-origin: 60px 47px; }
+    .fb-premium .f-core { fill: var(--accent); animation: fCoreBeat 2.5s ease-in-out infinite; transform-origin: 60px 60px; }
+    .fb-premium .f-glow { fill: url(#lg1); opacity: 0.08; animation: fGlowBeat 2.5s ease-in-out infinite; transform-origin: 60px 60px; }
+    .fb-premium .f-stem { fill: none; stroke: var(--accent-deep); stroke-width: 2; stroke-linecap: round; opacity: 0.2; animation: fStemSway 3s ease-in-out infinite; transform-origin: 60px 60px; }
+    @keyframes fSpin { to { transform: rotate(360deg); } }
+    @keyframes fSpinRev { to { transform: rotate(-360deg); } }
+    @keyframes fSway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    @keyframes fStemSway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+    @keyframes fBloom { 0%,100% { transform: scaleY(1) scaleX(1); opacity: 0.85; } 50% { transform: scaleY(0.4) scaleX(0.6); opacity: 0.2; } }
+    @keyframes fCoreBeat { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.5; } }
+    @keyframes fGlowBeat { 0%,100% { transform: scale(1); opacity: 0.08; } 50% { transform: scale(1.5); opacity: 0.2; } }
+
+    .fb-error { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+    .fberr-box { text-align: center; display: grid; gap: 16px; justify-items: center; padding: 40px; max-width: 380px; }
+    .fberr-box h3 { font-size: 1.3rem; }
+    .fberr-box p { font-size: 0.95rem; }
+    .fberr-retry { height: 48px; padding: 0 28px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; font-weight: 700; cursor: pointer; transition: transform 160ms; }
+    .fberr-retry:hover { transform: translateY(-2px); }
+    @keyframes toastIn { to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Cart Overlay ── */
+    .scrim { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 150; background: rgba(20,18,16,0.4); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: opacity 300ms var(--ease-out), visibility 300ms; }
+    .scrim.show { opacity: 1; visibility: visible; }
+    .slide-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 160; max-height: 85vh; max-height: 85dvh; border-radius: 24px 24px 0 0; background: var(--bg); border-top: 1px solid var(--line); box-shadow: var(--shadow-lg); transform: translateY(100%); transition: transform 340ms var(--ease-out); display: flex; flex-direction: column; overflow: hidden; }
+    .slide-panel.open { transform: translateY(0); }
+    .slide-handle { width: 44px; height: 4px; border-radius: 999px; background: var(--line-strong); margin: 10px auto; flex-shrink: 0; }
+    .slide-head { padding: 6px 20px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+    .slide-head h2 { font-size: 1.15rem; flex: 1; }
+    .slide-close { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--text-soft); cursor: pointer; display: grid; place-items: center; transition: background 160ms; flex-shrink: 0; }
+    .slide-close:hover { background: var(--line); }
+    .slide-body { flex: 1; overflow-y: auto; padding: 14px 20px 20px; }
+    .ci { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .ci:last-child { border-bottom: 0; }
+    .ci img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); }
+    .ci-info { overflow: hidden; }
+    .ci-info strong { display: block; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ci-info span { font-size: 0.78rem; color: var(--text-soft); }
+    .ci-info .ci-color { font-size: 0.7rem; color: var(--text-soft); margin-top: 1px; }
+    .ci-actions { display: flex; align-items: center; gap: 8px; }
+    .ci-qty { display: flex; align-items: center; gap: 2px; }
+    .ci-qty button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; display: grid; place-items: center; font-size: 1rem; font-weight: 600; transition: background 120ms; }
+    .ci-qty button:hover { background: var(--surface-2); }
+    .ci-qty span { min-width: 28px; text-align: center; font-weight: 600; font-size: 0.9rem; }
+    .ci-remove { width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; color: var(--text-soft); cursor: pointer; display: grid; place-items: center; transition: color 160ms, background 160ms; }
+    .ci-remove:hover { color: var(--danger); background: var(--danger-soft); }
+    .cart-footer { border-top: 1px solid var(--line); padding: 16px 20px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); flex-shrink: 0; }
+    .cart-total { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; }
+    .cart-total span:last-child { font-size: 1.2rem; }
+    .checkout-btn { width: 100%; height: 54px; border-radius: 14px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 160ms, opacity 160ms; }
+    .checkout-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .empty-cart { padding: 30px 0; text-align: center; color: var(--text-soft); }
+    .empty-cart svg { margin-bottom: 12px; color: var(--line-strong); }
+    .empty-cart p { font-size: 0.95rem; }
+    @media (max-width: 760px) {
+      .slide-panel { max-height: 90vh; max-height: 90dvh; }
+      .slide-body { padding: 12px 16px 16px; }
+      .ci { grid-template-columns: 44px 1fr auto; gap: 10px; }
+      .ci img { width: 44px; height: 44px; border-radius: 10px; }
+      .ci-qty button { width: 28px; height: 28px; font-size: 0.9rem; }
+      .cart-footer { padding: 12px 16px; }
+      .checkout-btn { height: 48px; font-size: 0.95rem; }
+    }
+  
+    /* ── Legacy WebView fallback (Telegram in-app browser, older Android WebView) ── */
+    @supports not (background: color-mix(in oklch, red 50%, transparent)) {
+      :root {
+        --bg: #f7f5f0; --surface: #fcfbf9; --surface-2: #f1efea;
+        --text: #2b241e; --text-soft: #6f645c; --line: #e4e0d8; --line-strong: #ccc6bc;
+        --accent: #e0532a; --accent-deep: #bd3d1d; --accent-soft: #f9e2d2; --ink: #26201a;
+        --success: #2db571; --danger: #d53a2b;
+        --btn-bg: #26201a; --btn-text: #f7f5f0;
+      }
+      body.dark {
+        --bg: #16130f; --surface: #211d18; --surface-2: #292420;
+        --text: #f1eee7; --text-soft: #b5aea3; --line: #39332c; --line-strong: #494238;
+        --accent: #ff6b3d; --accent-deep: #ef4e26; --accent-soft: #3a251a; --ink: #f1eee7;
+        --success: #3ec37f; --danger: #e5483a;
+        --btn-bg: #dbd7cf; --btn-text: #16130f;
+      }
+      .header { background: rgba(247,245,240,0.85); border-bottom: 1px solid rgba(228,224,216,0.8); }
+      body.dark .header { background: rgba(22,19,15,0.85); border-bottom-color: rgba(57,51,44,0.8); }
+      .search-box { background: #f1efea; border-color: #e4e0d8; }
+      body.dark .search-box { background: #211d18; border-color: #39332c; }
+      .chip:hover, .chip.active { background: #f9e2d2; border-color: #e8b0a0; }
+      body.dark .chip:hover, body.dark .chip.active { background: #3a251a; border-color: #5d3a33; }
+      .cdrop-trigger { background: #fcfbf9; }
+      body.dark .cdrop-trigger { background: #211d18; }
+      .cdrop-panel { background: #fcfbf9; }
+      body.dark .cdrop-panel { background: #211d18; }
+      .cdrop-opt { border-bottom-color: rgba(0,0,0,0.08); }
+      .product-card:hover { border-color: #e8b0a0; }
+      .stock-pill.in { background: #dff4e8; }
+      .stock-pill.low { background: #f9e0da; }
+      .stock-pill.out { background: #f1efea; }
+      body.dark .stock-pill.in { background: #1e3329; }
+      body.dark .stock-pill.low { background: #37201c; }
+      body.dark .stock-pill.out { background: #292420; }
+      mark { background: rgba(224,83,42,0.3); }
+      .toast, .bottom-bar, .slide-panel { background: #fcfbf9; }
+      body.dark .toast, body.dark .bottom-bar, body.dark .slide-panel { background: #211d18; }
+      .search-box input:focus-visible, .cdrop-trigger:focus-visible {
+        box-shadow: 0 0 0 3px rgba(224,83,42,0.22);
+      }
+    }
+  
+    /* ── Legacy env() fallback (old WebViews lack env(safe-area-inset-bottom)) ── */
+    @supports not (bottom: env(safe-area-inset-bottom)) {
+      body { padding-bottom: 88px; }
+      .bottom-bar { bottom: 12px; }
+      .toast-stack { bottom: 100px; }
+      .detail-body, .checkout-body { padding: 32px 0 60px; }
+      .checkout-sticky.scrolled { padding: 12px 16px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔥 Firebase Loading Overlay -->
+  <div class="fb-loader" id="fbLoader"><svg class="fb-premium" viewBox="0 0 120 120" width="80" height="80"><defs><linearGradient id="lg1" x1="0" y1="0" x2="120" y2="120"><stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--accent-deep)"/></linearGradient><linearGradient id="lg2" x1="120" y1="0" x2="0" y2="120"><stop offset="0%" stop-color="var(--accent-deep)"/><stop offset="100%" stop-color="var(--accent)"/></linearGradient></defs><g class="f-sway"><path class="f-stem" d="M 60 60 Q 55 78, 62 96"/><g class="f-petals-outer"><g transform="rotate(0 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g><g transform="rotate(60 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g><g transform="rotate(120 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g><g transform="rotate(180 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g><g transform="rotate(240 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g><g transform="rotate(300 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g></g><g class="f-petals-inner"><g transform="rotate(30 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g><g transform="rotate(90 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g><g transform="rotate(150 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g><g transform="rotate(210 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g><g transform="rotate(270 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g><g transform="rotate(330 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g></g><circle class="f-glow" cx="60" cy="60" r="18"/><circle class="f-core" cx="60" cy="60" r="5"/></g></svg></div>
+  <div class="fb-error" id="fbError" style="display:none">
+    <div class="fberr-box">
+      <div style="font-size:3rem;color:var(--danger);">⚠️</div>
+      <h3>Connection failed</h3>
+      <p class="fberr-msg">Unable to load products. Check your internet connection.</p>
+      <button class="fberr-retry" id="fbRetry">Try again</button>
+    </div>
+  </div>
+  <script>
+    // ⚡ Early failsafe — runs BEFORE Firebase SDK loads so the loader can never get stuck
+    // even if the CDN script is slow or blocked on this device.
+    (function () {
+      var L = document.getElementById('fbLoader');
+      if (!L) return;
+      setTimeout(function () {
+        if (L.style.display !== 'none' && !L.classList.contains('fb-fade')) {
+          L.classList.add('fb-fade');
+          setTimeout(function () { L.style.display = 'none'; }, 400);
+          var E = document.getElementById('fbError');
+          if (E) {
+            E.style.display = 'flex';
+            var M = E.querySelector('.fberr-msg');
+            if (M) M.textContent = 'Taking too long to load. Check your connection and retry.';
+          }
+        }
+      }, 9000);
+    })();
+  </script>
+
+  <header class="header">
+    <div class="header-wrap">
+      <a class="brand" id="brandLink"><span class="brand-mark"><img src="logo.jpg" alt="Gripzy logo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></span><span>Gripzy<small>Search</small></span></a>
+      <span class="header-spacer"></span>
+      <button class="icon-btn" id="goStore" aria-label="Store"><i data-lucide="store"></i></button>
+      <button class="icon-btn" id="accountLink" aria-label="Account"><i data-lucide="user-round"></i></button>
+    </div>
+  </header>
+
+  <main class="page" id="pageMain" style="display:none">
+    <div class="search-hero">
+      <h1>Search products</h1>
+      <div class="search-box"><i data-lucide="search" class="s-icon"></i><input id="searchInput" type="search" placeholder="Search chargers, earbuds, cases, cables..." autofocus><button class="s-clear" id="searchClear" aria-label="Clear"><i data-lucide="x" style="width:18px;height:18px;"></i></button></div>
+      <div class="suggest-row" id="suggestRow"><span class="label">Popular:</span></div>
+    </div>
+    <div class="toolbar"><span class="meta" id="resultsMeta">Start typing to search</span><div class="cdrop" id="sortSelect"><button class="cdrop-trigger" type="button" id="sortTrigger" aria-haspopup="listbox" aria-expanded="false"><span class="cdrop-label" id="sortLabel">Relevance</span><svg class="cdrop-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="cdrop-panel" id="sortPanel" role="listbox"><button type="button" class="cdrop-opt sel" role="option" aria-selected="true" tabindex="0" data-value="relevance">Relevance</button><button type="button" class="cdrop-opt" role="option" aria-selected="false" tabindex="-1" data-value="price-asc">Price: Low to High</button><button type="button" class="cdrop-opt" role="option" aria-selected="false" tabindex="-1" data-value="price-desc">Price: High to Low</button><button type="button" class="cdrop-opt" role="option" aria-selected="false" tabindex="-1" data-value="discount">Biggest discount</button></div></div></div>
+    <div id="results"></div>
+  </main>
+
+  <nav class="bottom-bar" aria-label="Quick actions">
+    <button onclick="go('store')"><i data-lucide="home"></i><span>Store</span></button>
+    <button class="cart-action" id="cartAction"><i data-lucide="shopping-bag"></i><span>Cart</span><span class="badge-mini" id="cartCount" style="display:none;">0</span></button>
+    <button id="wishlistAction"><i data-lucide="heart"></i><span>Wishlist</span></button>
+    <button id="bottomThemeToggle"><i data-lucide="moon-star"></i><span>Theme</span></button>
+  </nav>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- ── Scrim + Cart Overlay ── -->
+  <div class="scrim" id="cartScrim"></div>
+  <div class="slide-panel" id="cartPanel">
+    <div class="slide-handle"></div>
+    <div class="slide-head">
+      <h2>Your cart</h2>
+      <button class="slide-close" id="cartClose" aria-label="Close cart"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+    </div>
+    <div class="slide-body" id="cartBody"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <button class="checkout-btn" id="checkoutBtn"><i data-lucide="arrow-right" style="width:18px;height:18px;"></i> Proceed to checkout</button>
+    </div>
+  </div>
+
+  <!-- 🔥 Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-data-service.js"></script>
+  <script src="cdrop.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const PAGE_ID = 'search';
+    const FILE_NAMES = {
+      store: 'mobile-accessories-catalog.html',
+      account: 'mobile-accessories-account.html',
+      search: 'mobile-accessories-search.html',
+      info: 'mobile-accessories-info.html',
+      admin: 'mobile-accessories-admin.html'
+    };
+    function pageMap() { try { return { ...FILE_NAMES, ...(JSON.parse(localStorage.getItem(MobileAccessories.KEYS.PAGES) || '{}')) }; } catch { return { ...FILE_NAMES }; } }
+    (function () { const m = pageMap(); m[PAGE_ID] = location.pathname; localStorage.setItem(MobileAccessories.KEYS.PAGES, JSON.stringify(m)); })();
+    function go(id, hash) { const url = pageMap()[id] || FILE_NAMES[id]; location.href = hash ? url + hash : url; }
+
+    // ── Scroll position restore (back from product detail) ──
+    // The search page loads products async via Firebase, so the browser's native
+    // scroll restoration fires while the spinner is visible and can't work.
+    // We save the scroll before leaving for a product, then restore it after the
+    // real results render — but ONLY on back-navigation, so fresh visits are safe.
+    const SCROLL_KEY = 'gripzy_search_scroll';
+    function saveSearchScroll() { try { sessionStorage.setItem(SCROLL_KEY, String(window.scrollY || 0)); } catch (e) {} }
+    function restoreSearchScroll() {
+      try {
+        const nav = (window.performance && window.performance.getEntriesByType && window.performance.getEntriesByType('navigation')[0]) || null;
+        const isBackNav = (nav && nav.type === 'back_forward') || (window.performance && window.performance.navigation && window.performance.navigation.type === 2);
+        if (!isBackNav) { sessionStorage.removeItem(SCROLL_KEY); return; }
+        const v = sessionStorage.getItem(SCROLL_KEY);
+        if (v == null) return;
+        sessionStorage.removeItem(SCROLL_KEY);
+        const y = parseInt(v, 10) || 0;
+        if (y > 0) window.scrollTo(0, y);
+      } catch (e) {}
+    }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+    const PRODUCTS_KEY = MobileAccessories.KEYS.PRODUCTS, CART_KEY = MobileAccessories.KEYS.CART;
+    const seedProducts = MobileAccessories.SEED_PRODUCTS;
+    const $ = MobileAccessories.$;
+    const esc = MobileAccessories.escapeHtml;
+    const currencySymbol = MobileAccessories.CURRENCY_SYMBOLS;
+    let settings = MobileAccessories.loadSettings();
+    const cur = () => currencySymbol[settings.currency] || '$';
+    const fmt = MobileAccessories.formatCurrency;
+    let products = [];
+    let cart = MobileAccessories.getCart();
+    let query = '';
+    let sort = 'relevance';
+    const popular = ['Charger', 'Earbuds', 'USB-C', 'Case', 'Power Bank', 'MagSafe'];
+
+    // ── Firebase init ──
+    function fbFadeOut(el) { if (!el) return; el.classList.add('fb-fade'); setTimeout(function(){ el.style.display = 'none'; }, 400); }
+    async function firebaseInit() {
+      const loader = document.getElementById('fbLoader');
+      const errorEl = document.getElementById('fbError');
+      // Safety timeout — never leave the loading spinner stuck forever
+      let loaded = false;
+      const safetyTimer = setTimeout(() => {
+        if (!loaded) {
+          if (loader) fbFadeOut(loader);
+          if (errorEl) { errorEl.style.display = 'flex'; errorEl.querySelector('.fberr-msg').textContent = 'Taking too long to load. Check your connection and retry.'; }
+          // Release the retry guard — a hung Firestore request never settles, so
+          // .finally() would never run and would deadlock the Retry button
+          if (typeof _firebaseLoading !== 'undefined') _firebaseLoading = false;
+        }
+      }, 8000);
+      try {
+        const [p, s] = await Promise.all([
+          MobileAccessories.loadProductsAsync(),
+          MobileAccessories.loadSettingsAsync()
+        ]);
+        products = p;
+        settings = s;
+        loaded = true;
+        clearTimeout(safetyTimer);
+        _firebaseLoaded = true;
+        if (loader) fbFadeOut(loader);
+        // If the safety timer already showed the error, hide it now that data arrived
+        if (errorEl) errorEl.style.display = 'none';
+        const page = document.getElementById('pageMain');
+        if (page) page.style.display = 'block';
+        // Re-render with real data
+        render();
+        restoreSearchScroll();
+        lucide.createIcons();
+      } catch (e) {
+        console.error('[Firebase] Init failed:', e);
+        clearTimeout(safetyTimer);
+        _firebaseError = e;
+        if (loader) fbFadeOut(loader);
+        if (errorEl) {
+          errorEl.style.display = 'flex';
+          errorEl.querySelector('.fberr-msg').textContent = 'Failed to load from server. ' + e.message;
+        }
+      }
+    }
+
+    // ── Card color swatches state (consistent with catalog) ──
+    const cardColors = {};
+    function getCardColor(id) { return cardColors[id] || null; }
+    function selectCardColor(id, hex) {
+      cardColors[id] = hex;
+      const img = document.querySelector(`.product-card[data-id="${id}"] .product-media img`);
+      const p = products.find(x => x.id === id);
+      if (img && p) {
+        const images = Array.isArray(p.images) ? p.images : [];
+        const colorObj = Array.isArray(p.colors) ? p.colors.find(c => (typeof c === 'object' ? c.hex : c) === hex) : null;
+        let newSrc = null;
+        // Priority 1: color has its own image
+        if (colorObj && typeof colorObj === 'object' && colorObj.image) { newSrc = colorObj.image; }
+        // Priority 2: images array by color index
+        if (!newSrc && images.length > 0) {
+          const idx = Array.isArray(p.colors) ? p.colors.findIndex(c => (typeof c === 'object' ? c.hex : c) === hex) : -1;
+          if (idx >= 0 && idx < images.length) newSrc = images[idx];
+        }
+        // Priority 3: fallback
+        if (!newSrc) newSrc = images[0] || p.image || img.src || '';
+        if (newSrc && img.src !== newSrc) img.src = newSrc;
+      }
+      // Update active dot
+      document.querySelectorAll(`.product-card[data-id="${id}"] .c-dot`).forEach(d => d.classList.toggle('active', d.dataset.hex === hex));
+      // Color tint border on media
+      const media = document.querySelector(`.product-card[data-id="${id}"] .product-media`);
+      if (media) { media.style.setProperty('--color-tint', hex); media.classList.add('color-selected'); }
+    }
+    function toast(msg, icon = 'check-circle-2') { MobileAccessories.toast(msg, icon); }
+    function updateCartBadge() {
+      const count = MobileAccessories.getCartCount();
+      const el = $('cartCount');
+      if (el) { el.textContent = count; el.style.display = count ? 'grid' : 'none'; }
+    }
+    function highlight(text, q) { if (!q) return esc(text); const safe = esc(text); const esc_q = esc(q); const escRegex = esc_q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return safe.replace(new RegExp(`(${escRegex})`, 'ig'), '<mark>$1</mark>'); }
+    function results() { const q = query.trim().toLowerCase(); let list = products.filter(p => !q || [p.name, p.brand, p.category, p.desc || '', p.sku || ''].join(' ').toLowerCase().includes(q)); // Hide out-of-stock if setting enabled
+      if (settings.hideOutOfStock) list = list.filter(p => !p.outOfStock); if (sort === 'price-asc') list.sort((a, b) => a.price - b.price); else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price); else if (sort === 'discount') list.sort((a, b) => (b.discount || 0) - (a.discount || 0)); return list; }
+    function render() {
+      const q = query.trim(); $('searchClear').classList.toggle('show', !!q);
+      const list = results();
+      $('resultsMeta').innerHTML = q ? `<strong>${list.length}</strong> result${list.length === 1 ? '' : 's'} for "${esc(q)}"` : `Showing all <strong>${list.length}</strong> products`;
+      if (!list.length) { $('results').innerHTML = `<div class="empty"><div><div class="ico"><i data-lucide="search-x"></i></div><h3>No matches for "${esc(q)}"</h3><p>Try a different keyword, or browse the full store.</p><button class="btn" id="browseBtn">Browse store</button></div></div>`; lucide.createIcons(); const b = $('browseBtn'); if (b) b.addEventListener('click', () => go('store')); return; }
+      $('results').innerHTML = `<div class="product-grid">${list.map(p => {
+        const colors = Array.isArray(p.colors) ? p.colors : [];
+        const images = Array.isArray(p.images) ? p.images : [];
+        // Pick a random available color as default
+        const avail = colors.filter(c => (typeof c === 'object' ? (c.stock || 0) > 0 : true));
+        const pick = avail.length ? Math.floor(Math.random() * avail.length) : 0;
+        const defaultColor = colors.length ? (typeof colors[pick] === 'object' ? colors[pick].hex : colors[pick]) : null;
+        const selColor = getCardColor(p.id) || defaultColor;
+        // Determine image based on selected color
+        let imgSrc = '';
+        if (selColor) {
+          const cIdx = colors.findIndex(c => (typeof c === 'object' ? c.hex : c) === selColor);
+          if (cIdx >= 0) {
+            const co = typeof colors[cIdx] === 'object' ? colors[cIdx] : null;
+            imgSrc = (co && co.image) || images[cIdx] || images[0] || p.image || '';
+          }
+        }
+        if (!imgSrc) imgSrc = images[0] || p.image || '';
+        // Color dots HTML (only if 2+ colors)
+        let colorsHtml = '';
+        if (colors.length > 1) {
+          const maxShow = 3;
+          const showColors = colors.slice(0, maxShow);
+          const extra = colors.length - maxShow;
+          colorsHtml = `<div class="card-colors">${showColors.map(c => {
+            const hex = typeof c === 'object' ? c.hex : c;
+            const isActive = selColor === hex;
+            return `<span class="c-dot ${isActive ? 'active' : ''}" style="background:${hex};" data-hex="${hex}" onclick="event.stopPropagation(); selectCardColor(${p.id},'${hex}')" title="${typeof c === 'object' ? esc(c.name || hex) : hex}"></span>`;
+          }).join('')}${extra > 0 ? `<span class="c-dot more" onclick="event.stopPropagation(); openInStore(${p.id})">+${extra}</span>` : ''}</div>`;
+        }
+        const outOfStock = p.outOfStock;
+        return `<article class="product-card" data-id="${p.id}"><div class="product-media" onclick="openInStore(${p.id})"><img src="${imgSrc}" alt="${esc(p.name)}" loading="lazy"><div class="badges">${p.discount ? `<span class="badge">-${p.discount}%</span>` : ''}<span class="stock-pill ${p.stockType}">${p.stockLabel}</span></div></div><div class="product-info"><small>${highlight(p.brand, q)}</small><span class="cat-tag">${highlight(p.category, q)}</span>${p.sku ? `<span style="font-size:0.7rem;color:var(--text-soft);font-family:monospace;">${highlight(p.sku, q)}</span>` : ''}<h3 onclick="openInStore(${p.id})">${highlight(p.name, q)}</h3><div class="rating">★★★★★</div><div class="price-row"><strong>${fmt(p.price)}</strong>${p.original > p.price ? `<s>${fmt(p.original)}</s>` : ''}${colorsHtml}</div>${outOfStock ? `<div class="out-of-stock-label" style="padding:10px 0;text-align:center;color:var(--text-soft);font-size:0.85rem;font-weight:600;">Out of Stock</div>` : `<button class="add-cart" onclick="addToCart(${p.id}, event)"><i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Add to cart</button>`}</div></article>`;
+      }).join('')}</div>`;
+      lucide.createIcons();
+    }
+    function addToCart(id, evt) {
+      const p = products.find(x => x.id === id);
+      if (p && p.outOfStock) { toast('This product is out of stock', 'alert-circle'); return; }
+      let color = cardColors[id] || null;
+      // Fall back to product's default (first in-stock) color
+      if (!color && p && Array.isArray(p.colors) && p.colors.length) {
+        const avail = p.colors.filter(c => (typeof c === 'object' ? (c.stock || 0) > 0 : true));
+        if (avail.length) {
+          color = typeof avail[0] === 'object' ? avail[0].hex : avail[0];
+        }
+      }
+      MobileAccessories.addToCart(id, 1, color);
+      updateCartBadge(); toast('Added to cart', 'shopping-bag');
+      if (evt) { const btn = evt.currentTarget || evt.target.closest('.add-cart'); if (btn) { btn.classList.add('added'); btn.textContent = '✓ Added!'; setTimeout(() => { btn.classList.remove('added'); btn.innerHTML = '<i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Add to cart'; lucide.createIcons(); }, 1000); } } }
+    function openInStore(id) { saveSearchScroll(); go('store', `#product-${id}`); }
+    function renderSuggest() { const row = $('suggestRow'); popular.forEach(term => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = term; b.onclick = () => { $('searchInput').value = term; query = term; render(); syncURL(); }; row.appendChild(b); }); }
+    function syncURL() { history.replaceState(null, '', query ? `?q=${encodeURIComponent(query)}` : location.pathname); }
+
+    $('searchInput').addEventListener('input', e => { query = e.target.value; render(); syncURL(); });
+    $('searchClear').addEventListener('click', () => { query = ''; $('searchInput').value = ''; $('searchInput').focus(); render(); syncURL(); });
+    function sortChange(val) { sort = val; render(); }
+    MobileAccessories.cdropBind($('sortSelect'), sortChange);
+    // ── Cart overlay (stay on search page, no navigation) ──
+    function renderCartOverlay() {
+      const cart = MobileAccessories.getCart();
+      const body = $('cartBody');
+      if (!cart.length) {
+        body.innerHTML = `<div class="empty-cart"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><p>Your cart is empty</p></div>`;
+        $('cartSubtotal').textContent = fmt(0);
+        lucide.createIcons();
+        return;
+      }
+      const total = MobileAccessories.getCartSubtotal(products);
+      $('cartSubtotal').textContent = fmt(total);
+      body.innerHTML = cart.map(item => {
+        const p = products.find(x => x.id === item.id);
+        if (!p) return '';
+        const colorLabel = item.color ? (() => {
+          const co = Array.isArray(p.colors) ? p.colors.find(c => (typeof c === 'object' ? c.hex : c) === item.color) : null;
+          return typeof co === 'object' && co.name ? co.name : item.color;
+        })() : null;
+        return `<div class="ci"><img src="${esc(p.image)}" alt="${esc(p.name)}"><div class="ci-info"><strong>${esc(p.name)}</strong><span>${fmt(p.price)}</span>${colorLabel ? `<div class="ci-color">Color: ${esc(colorLabel)}</div>` : ''}</div><div class="ci-actions"><div class="ci-qty"><button onclick="updateCartQty(${p.id}, -1, '${item.color || ''}')">−</button><span>${item.qty}</span><button onclick="updateCartQty(${p.id}, 1, '${item.color || ''}')">+</button></div><button class="ci-remove" onclick="removeCartItem(${p.id}, '${item.color || ''}')" aria-label="Remove"><i data-lucide="trash-2" style="width:16px;height:16px;"></i></button></div></div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+    function openCartOverlay() {
+      renderCartOverlay();
+      $('cartPanel').classList.add('open');
+      $('cartScrim').classList.add('show');
+      document.documentElement.classList.add('cart-open');
+      document.body.classList.add('cart-open');
+    }
+    function closeCartOverlay() {
+      $('cartPanel').classList.remove('open');
+      $('cartScrim').classList.remove('show');
+      document.documentElement.classList.remove('cart-open');
+      document.body.classList.remove('cart-open');
+    }
+    function updateCartQty(id, delta, color) {
+      MobileAccessories.updateCartQty(id, delta, color || null);
+      updateCartBadge();
+      renderCartOverlay();
+    }
+    function removeCartItem(id, color) {
+      MobileAccessories.removeFromCart(id, color || null);
+      updateCartBadge();
+      const cart = MobileAccessories.getCart();
+      if (!cart.length) { closeCartOverlay(); toast('Cart is empty', 'shopping-bag'); return; }
+      renderCartOverlay();
+      toast('Removed from cart', 'trash-2');
+    }
+    window.updateCartQty = updateCartQty; window.removeCartItem = removeCartItem;
+
+    $('goStore').addEventListener('click', () => go('store'));
+    $('brandLink').addEventListener('click', () => go('store'));
+    $('accountLink').addEventListener('click', () => { saveSearchScroll(); go('account'); });
+    $('cartAction').addEventListener('click', openCartOverlay);
+    $('cartClose').addEventListener('click', closeCartOverlay);
+    $('cartScrim').addEventListener('click', closeCartOverlay);
+    $('checkoutBtn').addEventListener('click', () => { closeCartOverlay(); saveSearchScroll(); go('store', '#checkout'); });
+    $('wishlistAction').addEventListener('click', () => { saveSearchScroll(); go('account', '#wishlist'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('cartPanel').classList.contains('open')) closeCartOverlay(); });
+    $('bottomThemeToggle').addEventListener('click', () => {
+      MobileAccessories.toggleTheme();
+      const btn = $('bottomThemeToggle');
+      const name = document.body.classList.contains('dark') ? 'sun' : 'moon-star';
+      const svg = btn.querySelector('svg');
+      if (svg) svg.remove();
+      const i = document.createElement('i');
+      i.setAttribute('data-lucide', name);
+      btn.insertBefore(i, btn.firstChild);
+      lucide.createIcons();
+    });
+
+    window.addToCart = addToCart; window.openInStore = openInStore; window.go = go; window.selectCardColor = selectCardColor;
+    MobileAccessories.applyTheme();
+    const params = new URLSearchParams(location.search); if (params.get('q')) { query = params.get('q'); $('searchInput').value = query; }
+    renderSuggest(); updateCartBadge(); lucide.createIcons();
+    
+    // 🔥 Firebase-only init — load products from cloud
+    // Guard prevents concurrent firebaseInit() calls (initial + retry) from stacking
+    let _firebaseLoading = false;
+    _firebaseLoading = true;
+    firebaseInit()
+      .catch(e => console.error('[Firebase] init error:', e))
+      .finally(() => { _firebaseLoading = false; });
+    // Retry button
+    const retryBtn = document.getElementById('fbRetry');
+    if (retryBtn) retryBtn.addEventListener('click', () => {
+      if (_firebaseLoading) return;
+      const errorEl = document.getElementById('fbError');
+      if (errorEl) errorEl.style.display = 'none';
+      const loader = document.getElementById('fbLoader');
+      if (loader) { loader.style.display = 'flex'; loader.classList.remove('fb-fade'); }
+      _firebaseLoading = true;
+      firebaseInit()
+        .catch(e => console.error('[Firebase] retry error:', e))
+        .finally(() => { _firebaseLoading = false; });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "firebase": "^12.16.0",
+    "node-forge": "^1.4.0"
+  }
+}

@@ -1,0 +1,7 @@
+function saveSettings() { settings.storeName = $('sName').value.trim() || 'Gripzy'; settings.supportEmail = $('sEmail').value.trim(); settings.supportPhone = $('sPhone').value.trim(); settings.address = $('sAddress').value.trim(); settings.currency = $('sCurrency').value; settings.taxRate = Number($('sTax').value) || 0; settings.shippingCost = Number($('sShipping').value) || 6; settings.freeShippingThreshold = Number($('sFreeThreshold').value) || 40; settings.expressShippingCost = Number($('sExpress').value) || 12; settings.storeHours = $('sHours').value.trim(); write(SETTINGS_KEY, settings); renderProducts(); renderOrders(); renderCustomers(); renderAnalytics(); toast('Store settings saved'); }
+    function saveSwitches() { settings.enableCheckout = $('swCheckout').checked; settings.enableCOD = $('swCod').checked; settings.lowStockAlerts = $('swLow').checked; settings.orderEmails = $('swEmail').checked; write(SETTINGS_KEY, settings); toast('Operational settings saved'); }
+
+    function renderAnalytics() {
+      const active = orders.filter(o => o.status !== 'cancelled'); const revenue = active.reduce((a, o) => a + orderTotal(o), 0);
+      $('anRevenue').textContent = `${cur()}${revenue.toLocaleString()}`; $('anOrders').textContent = orders.length; $('anAov').textContent = active.length ? `${cur()}${(revenue / active.length).toFixed(0)}` : `${cur()}0`; $('anCustomers').textContent = buildCustomers().length;
+      const byDate = {}; active.forEach(o => { byDate[o.date] = (byDa

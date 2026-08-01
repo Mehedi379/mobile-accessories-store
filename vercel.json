@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/store", "destination": "/mobile-accessories-catalog.html" },
+    { "source": "/account", "destination": "/mobile-accessories-account.html" },
+    { "source": "/search", "destination": "/mobile-accessories-search.html" },
+    { "source": "/admin", "destination": "/mobile-accessories-admin.html" },
+    { "source": "/info", "destination": "/mobile-accessories-info.html" }
+  ]
+}

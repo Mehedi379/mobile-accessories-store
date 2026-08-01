@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- skill:libraries -->
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" integrity="sha384-wHFvAtjmgnkA2PJcMsDaCgdipf7X7YV44X/igbLHpvGiq6T5/PvFKl93grpvtbQT" crossorigin="anonymous"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>lucide.createIcons())</script>
+<!-- /skill:libraries -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Gripzy — your account, wishlist, and order tracking." />
+  <meta name="theme-color" content="#141210" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any" />
+  <title>Gripzy | My Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: oklch(96% 0.008 75); --bg-soft: oklch(93% 0.01 75); --surface: oklch(98.5% 0.006 75); --surface-2: oklch(95% 0.01 75);
+      --text: oklch(20% 0.014 60); --text-soft: oklch(44% 0.014 60); --line: oklch(87% 0.012 70); --line-strong: oklch(78% 0.016 70);
+      --accent: oklch(64% 0.19 34); --accent-deep: oklch(54% 0.19 32); --accent-soft: oklch(90% 0.06 40); --ink: oklch(18% 0.014 60);
+      --success: oklch(64% 0.14 150); --success-soft: oklch(92% 0.05 150); --info: oklch(60% 0.13 245); --info-soft: oklch(92% 0.05 245);
+      --warn: oklch(72% 0.14 75); --warn-soft: oklch(93% 0.06 75); --danger: oklch(58% 0.19 26); --danger-soft: oklch(92% 0.05 26);
+      --shadow-sm: 0 10px 26px rgba(30,20,12,0.06); --shadow-md: 0 24px 54px rgba(30,20,12,0.09); --shadow-lg: 0 42px 96px rgba(30,20,12,0.13);
+      --container: min(1180px, calc(100vw - 40px)); --ease-out: cubic-bezier(0.16,1,0.3,1); --ease-soft: cubic-bezier(0.22,1,0.36,1); --header-h: 76px;
+      --btn-bg: oklch(18% 0.014 60); --btn-text: oklch(96% 0.006 75);
+    }
+    body.dark {
+      --bg: oklch(16% 0.01 60); --bg-soft: oklch(19% 0.012 60); --surface: oklch(21% 0.013 60); --surface-2: oklch(25% 0.014 60);
+      --text: oklch(94% 0.008 75); --text-soft: oklch(76% 0.012 75); --line: oklch(33% 0.014 60); --line-strong: oklch(42% 0.016 60);
+      --accent: oklch(68% 0.18 36); --accent-deep: oklch(60% 0.18 34); --accent-soft: oklch(30% 0.06 40); --ink: oklch(94% 0.008 75);
+      --success-soft: oklch(30% 0.05 150); --info-soft: oklch(30% 0.05 245); --warn-soft: oklch(32% 0.06 75); --danger-soft: oklch(30% 0.05 26);
+      --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+      --btn-bg: oklch(86% 0.008 75); --btn-text: oklch(16% 0.01 60);
+    }
+    body.dark .add-cart:hover { background: var(--accent-deep); color: #fff; }
+    body.dark .add-cart.added { background: var(--success); color: #fff; }
+    body.dark .store-btn:hover { background: var(--accent-deep); color: #fff; }
+    * { box-sizing: border-box; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5; color: var(--text); background: radial-gradient(circle at top right, color-mix(in oklch, var(--accent) 10%, transparent), transparent 26%), linear-gradient(180deg, var(--bg-soft), var(--bg)); -webkit-font-smoothing: antialiased; transition: background 300ms var(--ease-out), color 200ms var(--ease-out); padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    h1,h2,h3,h4 { margin: 0; text-wrap: balance; }
+    p { margin: 0; color: var(--text-soft); }
+    .serif { font-family: 'Instrument Serif', serif; font-weight: 400; }
+
+    .header { position: sticky; top: 0; z-index: 60; backdrop-filter: blur(14px); background: color-mix(in oklch, var(--bg) 80%, transparent); border-bottom: 1px solid color-mix(in oklch, var(--line) 80%, transparent); }
+    .header-wrap { width: var(--container); margin: 0 auto; min-height: var(--header-h); display: flex; align-items: center; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; cursor: pointer; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; box-shadow: var(--shadow-sm); }
+    .brand > span:last-child { display: flex; flex-direction: column; line-height: 1.1; font-size: 1rem; }
+    .brand small { display: block; font-size: 0.6rem; letter-spacing: 0.22em; color: var(--text-soft); font-weight: 500; text-transform: uppercase; margin-top: 2px; }
+    .header-spacer { flex: 1; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; transition: transform 160ms, border-color 160ms; }
+    .icon-btn:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+    .store-btn { height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--btn-bg); color: var(--btn-text); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform 160ms, background 160ms; }
+    .store-btn:hover { transform: translateY(-1px); background: var(--accent-deep); color: #fff; }
+
+    .page { width: var(--container); margin: 0 auto; padding-top: 32px; }
+    .page-title { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.03em; margin-bottom: 6px; }
+    .page-title em { font-style: italic; color: var(--accent); }
+    .page-sub { margin-bottom: 26px; }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+    .tab { height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text-soft); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 160ms var(--ease-soft); }
+    .tab.active { background: var(--accent-soft); border-color: color-mix(in oklch, var(--accent) 40%, var(--line)); color: var(--text); }
+    .tab .chip { font-size: 0.72rem; font-weight: 700; background: var(--accent); color: #fff; border-radius: 999px; padding: 1px 7px; }
+    .view { display: none; animation: fade 400ms var(--ease-out); }
+    .view.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .product-card { border-radius: 22px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: transform 240ms var(--ease-out), box-shadow 240ms, border-color 240ms; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: color-mix(in oklch, var(--accent) 30%, var(--line)); }
+    .product-media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--surface-2); }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 520ms var(--ease-out); }
+    .product-card:hover .product-media img { transform: scale(1.07); }
+    .wish-remove { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: color-mix(in oklch, var(--surface) 90%, transparent); backdrop-filter: blur(8px); color: var(--danger); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-sm); }
+    .badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; }
+    .badge { padding: 6px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: var(--accent); color: #fff; }
+    .product-info { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .product-info small { text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-soft); font-size: 0.7rem; }
+    .product-info h3 { font-size: 1rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rating { color: var(--accent-deep); font-size: 0.8rem; }
+    .price-row { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+    .price-row strong { font-size: 1.1rem; }
+    .price-row s { color: var(--text-soft); font-size: 0.9rem; }
+    .add-cart { height: 44px; border-radius: 12px; border: 0; background: var(--btn-bg); color: var(--btn-text); font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 160ms, background 160ms; }
+    .add-cart:hover { transform: translateY(-2px); background: var(--accent-deep); }
+    .add-cart.added { background: var(--success); transform: scale(0.96); transition: all 200ms var(--ease-soft); }
+
+    .empty { min-height: 44vh; display: grid; place-items: center; text-align: center; padding: 30px; }
+    .empty .ico { width: 80px; height: 80px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; margin: 0 auto 18px; color: var(--text-soft); }
+    .empty h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .empty .btn { margin-top: 18px; height: 50px; padding: 0 26px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; font-weight: 700; cursor: pointer; }
+
+    .account-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .card { border-radius: 22px; background: var(--surface); border: 1px solid var(--line); padding: 26px; box-shadow: var(--shadow-sm); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .card .card-sub { margin-bottom: 20px; font-size: 0.9rem; }
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.82rem; color: var(--text-soft); font-weight: 500; }
+    .field input { height: 48px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface-2); padding: 0 14px; color: var(--text); outline: none; transition: border-color 160ms, box-shadow 160ms; }
+    .field input:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 20%, transparent); }
+    .btn-save { height: 48px; padding: 0 24px; border-radius: 13px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; font-weight: 700; cursor: pointer; transition: transform 160ms; }
+    .btn-save:hover { transform: translateY(-1px); }
+    .profile-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .avatar-lg { width: 66px; height: 66px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; display: grid; place-items: center; font-size: 1.6rem; font-weight: 700; flex: 0 0 auto; }
+    .profile-head strong { font-size: 1.2rem; display: block; }
+    .profile-head span { color: var(--text-soft); font-size: 0.9rem; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+    .stat-box { padding: 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); text-align: center; }
+    .stat-box strong { display: block; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .stat-box span { font-size: 0.78rem; color: var(--text-soft); }
+    .signout { margin-top: 18px; height: 46px; width: 100%; border-radius: 13px; border: 1px solid var(--line); background: var(--surface-2); color: var(--danger); font-weight: 600; cursor: pointer; }
+    .google-btn { width: 100%; height: 50px; border-radius: 13px; border: 1px solid var(--line); background: #fff; color: #1f1f1f; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 160ms, box-shadow 160ms; margin-bottom: 18px; }
+    .google-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    /* ── Firebase Loading Overlay ── */
+    .fb-loader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: var(--bg); color: var(--text-soft); transition: opacity 350ms ease-out, visibility 350ms ease-out; }
+    .fb-loader.fb-fade { opacity: 0; visibility: hidden; pointer-events: none; }
+    /* ── Real Flower Loader ── */
+    .fb-premium { display: block; margin: 0 auto; width: min(80px, 20vw); height: auto; }
+    .fb-premium .f-sway { animation: fSway 3s ease-in-out infinite; transform-origin: 60px 60px; }
+    .fb-premium .f-petals-outer { animation: fSpin 6s linear infinite; transform-origin: 60px 60px; }
+    .fb-premium .f-petals-inner { animation: fSpinRev 5s linear infinite; transform-origin: 60px 60px; }
+    .fb-premium .f-petal { animation: fBloom 3s ease-in-out infinite; transform-origin: 60px 48px; }
+    .fb-premium .f-petal-sm { animation: fBloom 2.4s ease-in-out infinite; transform-origin: 60px 47px; }
+    .fb-premium .f-core { fill: var(--accent); animation: fCoreBeat 2.5s ease-in-out infinite; transform-origin: 60px 60px; }
+    .fb-premium .f-glow { fill: url(#lg1); opacity: 0.08; animation: fGlowBeat 2.5s ease-in-out infinite; transform-origin: 60px 60px; }
+    .fb-premium .f-stem { fill: none; stroke: var(--accent-deep); stroke-width: 2; stroke-linecap: round; opacity: 0.2; animation: fStemSway 3s ease-in-out infinite; transform-origin: 60px 60px; }
+    @keyframes fSpin { to { transform: rotate(360deg); } }
+    @keyframes fSpinRev { to { transform: rotate(-360deg); } }
+    @keyframes fSway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    @keyframes fStemSway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+    @keyframes fBloom { 0%,100% { transform: scaleY(1) scaleX(1); opacity: 0.85; } 50% { transform: scaleY(0.4) scaleX(0.6); opacity: 0.2; } }
+    @keyframes fCoreBeat { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.5; } }
+    @keyframes fGlowBeat { 0%,100% { transform: scale(1); opacity: 0.08; } 50% { transform: scale(1.5); opacity: 0.2; } }
+
+    .fb-error { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+    .fberr-box { text-align: center; display: grid; gap: 16px; justify-items: center; padding: 40px; max-width: 380px; }
+    .fberr-box h3 { font-size: 1.3rem; }
+    .fberr-box p { font-size: 0.95rem; }
+    .fberr-retry { height: 48px; padding: 0 28px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; font-weight: 700; cursor: pointer; transition: transform 160ms; }
+    .fberr-retry:hover { transform: translateY(-2px); }
+    .google-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .divider-or { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--text-soft); font-size: 0.84rem; }
+    .divider-or::before, .divider-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    .google-profile { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 16px; }
+    .google-profile img { width: 40px; height: 40px; border-radius: 50%; }
+    .google-profile .gp-info strong { display: block; font-size: 0.92rem; }
+    .google-profile .gp-info span { font-size: 0.82rem; color: var(--text-soft); }
+    .google-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: var(--success-soft); color: var(--success); font-size: 0.72rem; font-weight: 600; margin-left: 8px; }
+
+    .track-search { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+    .track-search input { flex: 1; min-width: 240px; height: 50px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); padding: 0 16px; color: var(--text); outline: none; }
+    .track-search button { height: 50px; padding: 0 24px; border-radius: 13px; border: 0; background: var(--btn-bg); color: var(--btn-text); font-weight: 700; cursor: pointer; }
+    .order-card { border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); margin-bottom: 16px; overflow: hidden; }
+    .order-top { padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+    .order-top .oid { font-family: monospace; font-size: 1.05rem; font-weight: 700; }
+    .order-top .odate { font-size: 0.86rem; color: var(--text-soft); }
+    .status-badge { padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .status-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .status-badge.pending { background: var(--warn-soft); color: color-mix(in oklch, var(--warn) 60%, black 40%); }
+    .status-badge.processing { background: var(--info-soft); color: color-mix(in oklch, var(--info) 65%, black 35%); }
+    .status-badge.shipped { background: var(--accent-soft); color: var(--accent-deep); }
+    .status-badge.delivered { background: var(--success-soft); color: color-mix(in oklch, var(--success) 65%, black 35%); }
+    .status-badge.cancelled { background: var(--danger-soft); color: color-mix(in oklch, var(--danger) 65%, black 35%); }
+    body.dark .status-badge.pending { color: color-mix(in oklch, var(--warn) 85%, white 15%); }
+    body.dark .status-badge.processing { color: color-mix(in oklch, var(--info) 82%, white 18%); }
+    body.dark .status-badge.delivered { color: color-mix(in oklch, var(--success) 82%, white 18%); }
+    body.dark .status-badge.cancelled { color: color-mix(in oklch, var(--danger) 82%, white 18%); }
+    .track-steps { padding: 24px; display: grid; gap: 0; }
+    .step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+    .step-dot { display: grid; justify-items: center; }
+    .step-dot .dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; color: var(--text-soft); }
+    .step.done .dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .step.current .dot { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-deep); }
+    .step-line { width: 2px; flex: 1; background: var(--line); margin: 4px auto; min-height: 22px; }
+    .step.done .step-line { background: var(--accent); }
+    .step:last-child .step-line { display: none; }
+    .step-body { padding-bottom: 20px; }
+    .step-body strong { font-size: 0.98rem; display: block; }
+    .step-body span { font-size: 0.84rem; color: var(--text-soft); }
+    .order-items { padding: 0 24px 22px; display: grid; gap: 10px; }
+    .oi { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; }
+    .oi img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); }
+    .oi strong { font-size: 0.88rem; display: block; }
+    .oi span { font-size: 0.78rem; color: var(--text-soft); }
+    .order-total { padding: 16px 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-weight: 700; }
+
+    .toast-stack { position: fixed; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: grid; gap: 10px; }
+    .toast { min-width: 240px; max-width: 340px; padding: 13px 15px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-md); display: flex; gap: 10px; align-items: center; transform: translateY(12px); opacity: 0; animation: toastIn 300ms var(--ease-out) forwards; }
+
+    @media (max-width: 1000px) { .product-grid { grid-template-columns: repeat(3, 1fr); } .account-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { :root { --container: min(100vw - 20px, 1180px); --header-h: 76px; } .brand small { display: none; } .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .product-card { border-radius: 14px; } .product-media { aspect-ratio: 4/3; } .product-info { padding: 10px; gap: 4px; } .product-info small { font-size: 0.62rem; } .product-info h3 { font-size: 0.84rem; } .rating { font-size: 0.72rem; } .price-row strong { font-size: 0.95rem; } .price-row s { font-size: 0.78rem; } .add-cart { height: 38px; font-size: 0.82rem; border-radius: 10px; } .wish-remove { width: 36px; height: 36px; } .toast-stack { right: 12px; left: 12px; } .toast { max-width: none; } .icon-btn { width: 44px; height: 44px; border-radius: 10px; } .store-btn { height: 44px; padding: 0 14px; font-size: 0.88rem; } .header-wrap { gap: 8px; } .tabs { gap: 6px; } .tab { height: 44px; padding: 0 14px; font-size: 0.88rem; } .account-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 420px) { .product-grid { grid-template-columns: repeat(2, 1fr); } .stat-row { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+    @keyframes toastIn { to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Product Detail Overlay ── */
+    .detail-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 200; background: var(--bg); overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out), visibility 300ms; }
+    .detail-overlay.open { opacity: 1; visibility: visible; transform: translateY(0); }
+    body.detail-open { overflow: hidden; }
+    .detail-bar { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(14px); background: color-mix(in oklch, var(--bg) 84%, transparent); border-bottom: 1px solid color-mix(in oklch, var(--line) 70%, transparent); }
+    .detail-bar-inner { width: var(--container); margin: 0 auto; min-height: 64px; display: flex; align-items: center; gap: 12px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: transform 160ms, border-color 160ms; }
+    .back-btn:hover { transform: translateX(-2px); border-color: var(--line-strong); }
+    .detail-crumb { font-size: 0.84rem; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+    .close-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; transition: transform 160ms, border-color 160ms; flex-shrink: 0; }
+    .close-btn:hover { transform: scale(1.08); border-color: var(--line-strong); }
+    .detail-body { width: var(--container); margin: 0 auto; padding: 28px 0 60px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+    .d-gallery { display: grid; gap: 12px; position: sticky; top: 80px; }
+    .d-gallery-main { border-radius: 22px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); aspect-ratio: 1; }
+    .d-gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+    .d-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .d-thumb { border-radius: 12px; overflow: hidden; border: 2px solid var(--line); background: var(--surface-2); aspect-ratio: 1; cursor: pointer; transition: border-color 160ms, transform 160ms; }
+    .d-thumb.active { border-color: var(--accent); }
+    .d-thumb:hover { transform: translateY(-2px); }
+    .d-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .d-info { display: grid; gap: 16px; align-content: start; }
+    .d-brand-tag { text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-soft); font-size: 0.78rem; }
+    .d-name { font-size: clamp(1.6rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.1; }
+    .d-rating { display: flex; align-items: center; gap: 10px; color: var(--accent-deep); font-size: 0.95rem; }
+    .d-rating span { color: var(--text-soft); font-size: 0.86rem; }
+    .d-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .d-price strong { font-size: 1.9rem; letter-spacing: -0.02em; }
+    .d-price s { color: var(--text-soft); font-size: 1.05rem; }
+    .d-save { padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-weight: 700; font-size: 0.8rem; }
+    .d-desc { font-size: 0.98rem; line-height: 1.65; color: var(--text-soft); max-width: 56ch; }
+    .d-spec-block h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-soft); margin-bottom: 10px; }
+    .d-spec-list { display: grid; gap: 8px; }
+    .d-spec-list div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 0.9rem; }
+    .d-spec-list div span:first-child { color: var(--text-soft); }
+    .d-spec-list div span:last-child { font-weight: 600; }
+    .d-actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 4px; }
+    .d-add-cart { height: 52px; border-radius: 999px; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 160ms, opacity 160ms; }
+    .d-add-cart:hover { transform: translateY(-2px); opacity: 0.92; }
+    .d-remove-wish { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--danger); display: grid; place-items: center; cursor: pointer; transition: transform 160ms, background 160ms; }
+    .d-remove-wish:hover { transform: translateY(-2px); background: var(--danger-soft); }
+    .d-perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .d-perk { display: flex; gap: 8px; align-items: center; padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: 0.82rem; }
+    .d-perk i { color: var(--accent-deep); flex-shrink: 0; }
+    @media (max-width: 760px) {
+      .detail-grid { grid-template-columns: 1fr; gap: 22px; }
+      .d-gallery { position: static; }
+      .d-thumbs { grid-template-columns: repeat(4, 1fr); }
+      .d-name { font-size: 1.5rem; }
+      .d-perks { grid-template-columns: 1fr; }
+      .d-actions { grid-template-columns: 1fr auto; }
+    }
+  
+    /* ── Legacy WebView fallback (Telegram in-app browser, older Android WebView) ── */
+    @supports not (background: color-mix(in oklch, red 50%, transparent)) {
+      :root {
+        --bg: #f7f5f0; --bg-soft: #efebe3; --surface: #fcfbf9; --surface-2: #f1efea;
+        --text: #2b241e; --text-soft: #6f645c; --line: #e4e0d8; --line-strong: #ccc6bc;
+        --accent: #e0532a; --accent-deep: #bd3d1d; --accent-soft: #f9e2d2; --ink: #26201a;
+        --success: #2db571; --success-soft: #dff4e8; --info: #2f6fd0; --info-soft: #dcebfa;
+        --warn: #d99e2f; --warn-soft: #f9edd4; --danger: #d53a2b; --danger-soft: #f9e0da;
+        --btn-bg: #26201a; --btn-text: #f7f5f0;
+      }
+      body.dark {
+        --bg: #16130f; --bg-soft: #1a1612; --surface: #211d18; --surface-2: #292420;
+        --text: #f1eee7; --text-soft: #b5aea3; --line: #39332c; --line-strong: #494238;
+        --accent: #ff6b3d; --accent-deep: #ef4e26; --accent-soft: #3a251a; --ink: #f1eee7;
+        --success: #3ec37f; --success-soft: #1e3329; --info: #6da2ec; --info-soft: #1d2634;
+        --warn: #e0a83c; --warn-soft: #362c1a; --danger: #e5483a; --danger-soft: #37201c;
+        --btn-bg: #dbd7cf; --btn-text: #16130f;
+      }
+      body { background: var(--bg); }
+      .header, .detail-bar { background: rgba(247,245,240,0.85); border-bottom: 1px solid rgba(228,224,216,0.8); }
+      body.dark .header, body.dark .detail-bar { background: rgba(22,19,15,0.85); border-bottom-color: rgba(57,51,44,0.8); }
+      .tab.active { background: #f9e2d2; border-color: #e8b0a0; }
+      body.dark .tab.active { background: #3a251a; border-color: #5d3a33; }
+      .product-card:hover { border-color: #e8b0a0; }
+      .wish-remove { background: rgba(252,251,249,0.9); }
+      body.dark .wish-remove { background: rgba(33,29,24,0.9); }
+      .status-badge.pending { background: #f9edd4; color: #8a641c; }
+      .status-badge.processing { background: #dcebfa; color: #1e4a9c; }
+      .status-badge.delivered { background: #dff4e8; color: #1c7a4a; }
+      .status-badge.cancelled { background: #f9e0da; color: #9c2a1e; }
+      body.dark .status-badge.pending { color: #f0c26a; }
+      body.dark .status-badge.processing { color: #a8c8f5; }
+      body.dark .status-badge.delivered { color: #8fe0b8; }
+      body.dark .status-badge.cancelled { color: #f5a298; }
+      .field input:focus-visible { box-shadow: 0 0 0 3px rgba(224,83,42,0.22); }
+    }
+  
+    /* ── Legacy env() fallback (old WebViews lack env(safe-area-inset-bottom)) ── */
+    @supports not (bottom: env(safe-area-inset-bottom)) {
+      body { padding-bottom: 88px; }
+      .bottom-bar { bottom: 12px; }
+      .toast-stack { bottom: 100px; }
+      .detail-body, .checkout-body { padding: 32px 0 60px; }
+      .checkout-sticky.scrolled { padding: 12px 16px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="fbLoader" class="fb-loader" role="status"><svg class="fb-premium" viewBox="0 0 120 120" width="80" height="80"><defs><linearGradient id="lg1" x1="0" y1="0" x2="120" y2="120"><stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--accent-deep)"/></linearGradient><linearGradient id="lg2" x1="120" y1="0" x2="0" y2="120"><stop offset="0%" stop-color="var(--accent-deep)"/><stop offset="100%" stop-color="var(--accent)"/></linearGradient></defs><g class="f-sway"><path class="f-stem" d="M 60 60 Q 55 78, 62 96"/><g class="f-petals-outer"><g transform="rotate(0 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g><g transform="rotate(60 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g><g transform="rotate(120 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g><g transform="rotate(180 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g><g transform="rotate(240 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g><g transform="rotate(300 60 60)"><path class="f-petal" d="M 60 16 C 48 24, 46 38, 50 46 C 52 50, 68 50, 70 46 C 74 38, 72 24, 60 16" fill="url(#lg1)"/></g></g><g class="f-petals-inner"><g transform="rotate(30 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g><g transform="rotate(90 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g><g transform="rotate(150 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g><g transform="rotate(210 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g><g transform="rotate(270 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g><g transform="rotate(330 60 60)"><path class="f-petal-sm" d="M 60 22 C 52 28, 50 38, 54 46 C 56 48, 64 48, 66 46 C 70 38, 68 28, 60 22" fill="url(#lg2)"/></g></g><circle class="f-glow" cx="60" cy="60" r="18"/><circle class="f-core" cx="60" cy="60" r="5"/></g></svg></div>
+  <div id="fbError" class="fb-error" style="display:none;"><div class="fberr-box"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><h3>Connection Error</h3><p class="fberr-msg">Failed to connect to the server.</p><button class="fberr-retry" onclick="location.reload()">Retry</button></div></div>
+  <script>
+    // ⚡ Early failsafe — runs BEFORE Firebase SDK loads so the loader can never get stuck
+    // even if the CDN script is slow or blocked on this device.
+    (function () {
+      var L = document.getElementById('fbLoader');
+      if (!L) return;
+      setTimeout(function () {
+        if (L.style.display !== 'none' && !L.classList.contains('fb-fade')) {
+          L.classList.add('fb-fade');
+          setTimeout(function () { L.style.display = 'none'; }, 400);
+          var E = document.getElementById('fbError');
+          if (E) {
+            E.style.display = 'flex';
+            var M = E.querySelector('.fberr-msg');
+            if (M) M.textContent = 'Taking too long to load. Check your connection and retry.';
+          }
+        }
+      }, 9000);
+    })();
+  </script>
+  <header class="header">
+    <div class="header-wrap">
+      <a class="brand" id="brandLink"><span class="brand-mark"><img src="logo.jpg" alt="Gripzy logo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></span><span>Gripzy<small>My Account</small></span></a>
+      <span class="header-spacer"></span>
+      <button class="icon-btn" id="searchLink" aria-label="Search"><i data-lucide="search"></i></button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i data-lucide="moon-star"></i></button>
+      <button class="store-btn" id="goStore"><i data-lucide="store" style="width:16px;height:16px;"></i> Back to store</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">My <em>account</em></h1>
+    <p class="page-sub">Your wishlist, profile, and order tracking, all in one place.</p>
+    <div class="tabs">
+      <button class="tab active" data-view="wishlist"><i data-lucide="heart" style="width:16px;height:16px;"></i> Wishlist <span class="chip" id="wishChip">0</span></button>
+      <button class="tab" data-view="account"><i data-lucide="user-round" style="width:16px;height:16px;"></i> Profile</button>
+      <button class="tab" data-view="orders"><i data-lucide="package" style="width:16px;height:16px;"></i> Orders <span class="chip" id="ordersChip">0</span></button>
+      <button class="tab" data-view="track"><i data-lucide="package-search" style="width:16px;height:16px;"></i> Track orders</button>
+      <button class="tab" data-view="address"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> Saved address</button>
+    </div>
+
+    <section class="view active" id="view-wishlist"><div id="wishlistContent"></div></section>
+
+    <section class="view" id="view-account">
+      <div class="account-grid">
+        <div class="card">
+          <div class="profile-head"><div class="avatar-lg" id="profileAvatar">M</div><div><strong id="profileName">Guest</strong><span id="profileEmail">Not signed in</span><span id="profileSince" style="font-size:0.78rem;color:var(--text-soft);display:block;margin-top:2px;"></span></div></div>
+          <div class="stat-row"><div class="stat-box"><strong id="statOrders">0</strong><span>Orders</span></div><div class="stat-box"><strong id="statWishlist">0</strong><span>Wishlist</span></div><div class="stat-box"><strong id="statSpent">$0</strong><span>Spent</span></div></div>
+          <button class="signout" id="signOut"><i data-lucide="log-out" style="width:15px;height:15px;vertical-align:-2px;"></i> Sign out</button>
+        </div>
+        <div class="card">
+          <h3>Profile details</h3>
+          <p class="card-sub">Update your name, email, phone, and default shipping address.</p>
+          <div id="googleSection">
+            <button class="google-btn" id="googleSignIn">
+              <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              Continue with Google
+            </button>
+            <div class="divider-or">or fill manually</div>
+          </div>
+          <form id="accountForm">
+            <div class="field"><label for="accFirst">First name</label><input id="accFirst" type="text" placeholder="First name"></div>
+            <div class="field"><label for="accLast">Last name</label><input id="accLast" type="text" placeholder="Last name"></div>
+            <div class="field"><label for="accEmail">Email</label><input id="accEmail" type="email" placeholder="you@email.com"></div>
+            <div class="field"><label for="accPhone">Phone</label><input id="accPhone" type="tel" placeholder="+880 1XXXXXXXXX"></div>
+            <div class="field"><label for="accAddr">Default address</label><input id="accAddr" type="text" placeholder="Street, city, postal, country"></div>
+            <button class="btn-save" type="submit">Save changes</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-orders">
+      <div id="ordersContent"></div>
+    </section>
+
+    <section class="view" id="view-track">
+      <div class="track-search"><input id="trackInput" type="text" placeholder="Enter order number (e.g. MA-483027) or email"><button id="trackBtn">Track</button></div>
+      <div id="trackContent"></div>
+    </section>
+
+    <section class="view" id="view-address">
+      <div class="account-grid">
+        <div class="card">
+          <h3 style="margin-bottom:4px;">Saved addresses</h3>
+          <p class="card-sub">Addresses you've saved during checkout appear here.</p>
+          <div id="savedAddressesList">
+            <p id="noSavedAddrMsg" style="color:var(--text-soft);font-size:0.94rem;">No saved addresses yet. Save one during checkout.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:4px;">Quick update</h3>
+          <p class="card-sub">Add a new shipping address below.</p>
+          <form id="addrForm">
+            <div class="field"><label for="addrField">Full address</label><input id="addrField" type="text" placeholder="Street, city, postal, country"></div>
+            <button class="btn-save" type="submit">Save address</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Product Detail Overlay -->
+  <div class="detail-overlay" id="detailOverlay" aria-label="Product detail">
+    <div class="detail-bar">
+      <div class="detail-bar-inner">
+        <button class="back-btn" id="detailBack"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Wishlist</button>
+        <span class="detail-crumb" id="detailCrumb"></span>
+        <button class="close-btn" id="detailClose" aria-label="Close"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-grid">
+        <div class="d-gallery">
+          <div class="d-gallery-main"><img id="dMainImg" src="" alt=""></div>
+          <div class="d-thumbs" id="dThumbs"></div>
+        </div>
+        <div class="d-info">
+          <span class="d-brand-tag" id="dBrand"></span>
+          <h1 class="d-name" id="dName"></h1>
+          <div class="d-rating"><span id="dStars">★★★★★</span><span id="dReviewCount"></span></div>
+          <div class="d-price"><strong id="dPrice"></strong><s id="dOrig"></s><span class="d-save" id="dSave" style="display:none;"></span></div>
+          <p class="d-desc" id="dDesc"></p>
+          <div class="d-spec-block" id="dSpecBlock">
+            <h4>Specifications</h4>
+            <div class="d-spec-list" id="dSpecList"></div>
+          </div>
+          <div class="d-actions">
+            <button class="d-add-cart" id="dAddCart"><i data-lucide="shopping-bag" style="width:18px;height:18px;"></i> Add to cart</button>
+            <button class="d-remove-wish" id="dRemoveWish" aria-label="Remove from wishlist"><i data-lucide="heart-off" style="width:20px;height:20px;"></i></button>
+          </div>
+          <div class="d-perks">
+            <div class="d-perk"><i data-lucide="truck" style="width:16px;height:16px;"></i> Ships in 24h</div>
+            <div class="d-perk"><i data-lucide="shield-check" style="width:16px;height:16px;"></i> 2-year warranty</div>
+            <div class="d-perk"><i data-lucide="refresh-ccw" style="width:16px;height:16px;"></i> 30-day returns</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔥 Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-data-service.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const PAGE_ID = 'account';
+    const FILE_NAMES = {
+      store: 'mobile-accessories-catalog.html',
+      account: 'mobile-accessories-account.html',
+      search: 'mobile-accessories-search.html',
+      info: 'mobile-accessories-info.html',
+      admin: 'mobile-accessories-admin.html'
+    };
+    function pageMap() { try { return { ...FILE_NAMES, ...(JSON.parse(localStorage.getItem(MobileAccessories.KEYS.PAGES) || '{}')) }; } catch { return { ...FILE_NAMES }; } }
+    (function () { const m = pageMap(); m[PAGE_ID] = location.pathname; localStorage.setItem(MobileAccessories.KEYS.PAGES, JSON.stringify(m)); })();
+    function go(id, hash) { const url = pageMap()[id] || FILE_NAMES[id]; location.href = hash ? url + hash : url; }
+
+    const PRODUCTS_KEY = MobileAccessories.KEYS.PRODUCTS;
+    const ORDERS_KEY = MobileAccessories.KEYS.ORDERS;
+    const CART_KEY = MobileAccessories.KEYS.CART;
+    const WISH_KEY = MobileAccessories.KEYS.WISHLIST;
+    const ACCOUNT_KEY = MobileAccessories.KEYS.ACCOUNT;
+    const $ = MobileAccessories.$;
+    const currencySymbol = MobileAccessories.CURRENCY_SYMBOLS;
+    const settings = MobileAccessories.loadSettings();
+    const cur = () => currencySymbol[settings.currency] || '$';
+    const fmt = MobileAccessories.formatCurrency;
+    const read = MobileAccessories.read;
+    const write = MobileAccessories.write;
+
+    const esc = MobileAccessories.escapeHtml;
+    let products = MobileAccessories.loadProducts();
+    let orders = MobileAccessories.loadOrders();
+    let wishlist = read(WISH_KEY, []);
+    let account = read(ACCOUNT_KEY, { firstName: '', lastName: '', name: '', email: '', phone: '', address: '', memberSince: '' });
+
+    function processGoogleUser(user) {
+      if (!user) { toast('Sign-in failed', 'alert-circle'); return; }
+      account = {
+        id: 'user-' + user.uid,
+        firstName: user.displayName ? user.displayName.split(' ')[0] : '',
+        lastName: user.displayName ? user.displayName.split(' ').slice(1).join(' ') : '',
+        name: user.displayName || 'Google User',
+        email: user.email || '',
+        phone: account.phone || '',
+        address: account.address || '',
+        avatar: user.photoURL || '',
+        provider: 'google',
+        memberSince: account.memberSince || new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+      };
+      write(ACCOUNT_KEY, account);
+      MobileAccessories.registerUserToFirebase({ id: account.id, name: account.name, email: account.email, avatar: account.avatar, provider: 'google' });
+      renderAccount();
+    }
+
+    function googleSignIn() {
+      if (typeof firebase === 'undefined' || !firebase.auth) {
+        toast('Firebase Auth not loaded. Check your internet connection.', 'alert-circle');
+        return;
+      }
+      var provider = new firebase.auth.GoogleAuthProvider();
+      // In-app browsers (Facebook/Instagram/Telegram/WhatsApp WebView) block popups.
+      // Try popup first; fall back to redirect flow which works inside any WebView.
+      firebase.auth().signInWithPopup(provider)
+        .then(function(result) {
+          processGoogleUser(result.user);
+          toast('Signed in as ' + result.user.displayName, 'check-circle-2');
+        })
+        .catch(function(error) {
+          if (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request') {
+            toast('Sign-in cancelled', 'alert-circle');
+          } else if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment') {
+            // Social media in-app browser — popups are blocked. Use full-page redirect instead.
+            toast('Opening Google sign-in…', 'external-link');
+            firebase.auth().signInWithRedirect(provider).catch(function(e2) {
+              if (e2.code === 'auth/unauthorized-domain') {
+                toast('Sign-in domain not authorized in Firebase console', 'alert-circle');
+              } else {
+                toast('Sign-in failed: ' + (e2.message || 'Unknown error'), 'alert-circle');
+              }
+              console.error('Google Redirect Sign-In error:', e2);
+            });
+          } else {
+            toast('Sign-in failed: ' + (error.message || 'Unknown error'), 'alert-circle');
+            console.error('Google Sign-In error:', error);
+          }
+        });
+    }
+
+    // Listen for auth state changes — auto-restore session on page reload
+    // Guard: only if Firebase Auth is loaded
+    if (typeof firebase !== 'undefined' && firebase.auth) {
+      firebase.auth().onAuthStateChanged(function(user) {
+        if (user && !account.provider) {
+          processGoogleUser(user);
+        }
+      });
+      // Handle return from the redirect sign-in flow (used in in-app browsers
+      // like Facebook/Instagram/Telegram where popups are blocked).
+      firebase.auth().getRedirectResult()
+        .then(function(result) {
+          if (result && result.user && !account.provider) {
+            processGoogleUser(result.user);
+            toast('Signed in as ' + result.user.displayName, 'check-circle-2');
+          }
+        })
+        .catch(function(e) { console.warn('Redirect sign-in result:', e); });
+    }
+
+    function toast(msg, icon = 'check-circle-2') { MobileAccessories.toast(msg, icon); }
+
+    function renderWishlist() {
+      $('wishChip').textContent = wishlist.length; $('statWishlist').textContent = wishlist.length;
+      const items = wishlist.map(id => products.find(p => p.id === id)).filter(Boolean);
+      if (!items.length) { $('wishlistContent').innerHTML = `<div class="empty"><div><div class="ico"><i data-lucide="heart"></i></div><h3>Your wishlist is empty</h3><p>Tap the heart on any product to save it here for later.</p><button class="btn" id="wishBrowse">Browse products</button></div></div>`; lucide.createIcons(); const b = $('wishBrowse'); if (b) b.addEventListener('click', () => go('store')); return; }
+      $('wishlistContent').innerHTML = `<div class="product-grid">${items.map(p => `<article class="product-card"><div class="product-media" onclick="openDetail(${p.id})" style="cursor:pointer;"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">${p.discount ? `<div class="badges"><span class="badge">-${p.discount}%</span></div>` : ''}<button class="wish-remove" onclick="event.stopPropagation();removeWish(${p.id})" aria-label="Remove"><i data-lucide="x" style="width:18px;height:18px;"></i></button></div><div class="product-info"><small>${esc(p.brand)}</small><h3 onclick="openDetail(${p.id})" style="cursor:pointer;">${esc(p.name)}</h3><div class="rating">★★★★★</div><div class="price-row"><strong>${fmt(p.price)}</strong>${p.original > p.price ? `<s>${fmt(p.original)}</s>` : ''}</div><button class="add-cart" onclick="moveToCart(${p.id}, event)"><i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Add to cart</button></div></article>`).join('')}</div>`;
+      lucide.createIcons();
+    }
+    function removeWish(id) { wishlist = wishlist.filter(x => x !== id); write(WISH_KEY, wishlist); renderWishlist(); toast('Removed from wishlist', 'heart-off'); }
+    function moveToCart(id, evt) { let cart = read(CART_KEY, []); const f = cart.find(i => i.id === id); if (f) f.qty += 1; else cart.push({ id, qty: 1 }); write(CART_KEY, cart); toast('Added to cart', 'shopping-bag'); if (evt) { const btn = evt.currentTarget || evt.target.closest('.add-cart'); if (btn) { btn.classList.add('added'); btn.textContent = '✓ Added!'; setTimeout(() => { btn.classList.remove('added'); btn.innerHTML = '<i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Add to cart'; lucide.createIcons(); }, 1000); } } }
+
+    /* ── Product detail overlay ── */
+    let _detailId = null;
+
+    function openDetail(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      _detailId = id;
+
+      // bar
+      $('detailCrumb').textContent = p.name;
+
+      // gallery
+      const shots = [p.image, p.image + '&sat=-30', p.image + '&flip=h', p.image + '&blur=2'];
+      $('dMainImg').src = p.image;
+      $('dMainImg').alt = p.name;
+      $('dThumbs').innerHTML = shots.map((s, i) =>
+        `<div class="d-thumb ${i === 0 ? 'active' : ''}" onclick="setDThumb('${s}',this)">
+           <img src="${s}" alt="" loading="lazy">
+         </div>`
+      ).join('');
+
+      // info
+      $('dBrand').textContent = p.brand + (p.sku ? ' · ' + p.sku : '');
+      $('dName').textContent = p.name;
+      $('dStars').textContent = '★★★★★';
+      $('dReviewCount').textContent = p.reviews ? p.reviews + ' reviews' : '';
+      $('dPrice').textContent = fmt(p.price);
+      const orig = $('dOrig');
+      if (p.original > p.price) { orig.textContent = fmt(p.original); orig.style.display = ''; }
+      else orig.style.display = 'none';
+      const save = $('dSave');
+      if (p.discount) { save.textContent = 'Save ' + p.discount + '%'; save.style.display = ''; }
+      else save.style.display = 'none';
+      $('dDesc').textContent = p.desc || '';
+
+      // specs
+      const specs = Object.entries(p.specs || {});
+      const specBlock = $('dSpecBlock');
+      if (specs.length) {
+        $('dSpecList').innerHTML = specs.map(([k, v]) =>
+          `<div><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
+        specBlock.style.display = '';
+      } else {
+        specBlock.style.display = 'none';
+      }
+
+      // add to cart button
+      const addBtn = $('dAddCart');
+      addBtn.onclick = () => {
+        let cart = read(CART_KEY, []);
+        const f = cart.find(i => i.id === id);
+        if (f) f.qty += 1; else cart.push({ id, qty: 1 });
+        write(CART_KEY, cart);
+        addBtn.innerHTML = '<i data-lucide="check-circle-2" style="width:18px;height:18px;"></i> Added!';
+        addBtn.style.background = 'var(--success)';
+        lucide.createIcons();
+        toast('Added to cart', 'shopping-bag');
+        setTimeout(() => {
+          addBtn.innerHTML = '<i data-lucide="shopping-bag" style="width:18px;height:18px;"></i> Add to cart';
+          addBtn.style.background = '';
+          lucide.createIcons();
+        }, 1200);
+      };
+
+      // remove from wishlist button
+      $('dRemoveWish').onclick = () => {
+        removeWish(id);
+        closeDetail();
+        toast('Removed from wishlist', 'heart-off');
+      };
+
+      // open
+      $('detailOverlay').classList.add('open');
+      document.body.classList.add('detail-open');
+      $('detailOverlay').scrollTop = 0;
+      lucide.createIcons();
+    }
+
+    function closeDetail() {
+      $('detailOverlay').classList.remove('open');
+      document.body.classList.remove('detail-open');
+      _detailId = null;
+    }
+
+    function setDThumb(src, el) {
+      $('dMainImg').src = src;
+      $('dThumbs').querySelectorAll('.d-thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    window.openDetail = openDetail;
+    window.setDThumb = setDThumb;
+
+    function renderAccount() {
+      const fullName = account.name || [account.firstName, account.lastName].filter(Boolean).join(' ') || 'Guest';
+      if (account.avatar) {
+        $('profileAvatar').innerHTML = `<img src="${account.avatar}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+      } else {
+        $('profileAvatar').textContent = fullName.charAt(0).toUpperCase();
+        $('profileAvatar').innerHTML = fullName.charAt(0).toUpperCase();
+      }
+      $('profileName').innerHTML = esc(fullName) + (account.provider === 'google' ? '<span class="google-badge"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg> Google</span>' : '');
+      $('profileEmail').textContent = account.email || 'Guest';
+      $('profileSince').textContent = account.memberSince ? `Member since ${account.memberSince}` : '';
+      const guestId = MobileAccessories.getGuestId();
+      const myOrders = account.email ? orders.filter(o => (o.email || '').toLowerCase() === account.email.toLowerCase()) : orders.filter(o => o.guestId === guestId);
+      $('statOrders').textContent = myOrders.length;
+      $('statWishlist').textContent = wishlist.length;
+      $('statSpent').textContent = fmt(myOrders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + MobileAccessories.getOrderTotal(o, products), 0));
+      $('accFirst').value = account.firstName || ''; $('accLast').value = account.lastName || '';
+      $('accEmail').value = account.email || ''; $('accPhone').value = account.phone || '';
+      $('accAddr').value = account.address || '';
+      const gs = $('googleSection');
+      if (gs) gs.style.display = account.provider === 'google' ? 'none' : '';
+      $('ordersChip').textContent = myOrders.length;
+    }
+
+    const flow = ['pending','processing','shipped','delivered'];
+    const stepMeta = { pending: { label: 'Order placed', note: 'We received your order' }, processing: { label: 'Processing', note: 'Packing your items' }, shipped: { label: 'Shipped', note: 'On the way to you' }, delivered: { label: 'Delivered', note: 'Order completed' } };
+    const statusLabel = { pending: 'Pending', processing: 'Processing', shipped: 'Shipped', delivered: 'Delivered', cancelled: 'Cancelled' };
+    function orderSubtotal(o) { return o.items.reduce((a, i) => { const p = products.find(x => x.id === i.id); return a + (p ? p.price * i.qty : 0); }, 0); }
+    function orderTotal(o) { return orderSubtotal(o) + (o.delivery || 0) - (o.discount || 0); }
+    function orderCardHTML(o) {
+      const cancelled = o.status === 'cancelled'; const currentIdx = flow.indexOf(o.status);
+      const stepsHTML = cancelled ? `<div class="step current"><div class="step-dot"><div class="dot"><i data-lucide="x" style="width:15px;height:15px;"></i></div></div><div class="step-body"><strong>Cancelled</strong><span>This order was cancelled</span></div></div>` : flow.map((s, i) => { const cls = i < currentIdx ? 'done' : i === currentIdx ? 'current' : ''; const icon = i < currentIdx ? 'check' : i === currentIdx ? 'loader' : 'circle'; return `<div class="step ${cls}"><div class="step-dot"><div class="dot"><i data-lucide="${icon}" style="width:15px;height:15px;"></i></div><div class="step-line"></div></div><div class="step-body"><strong>${stepMeta[s].label}</strong><span>${stepMeta[s].note}</span></div></div>`; }).join('');
+      const itemsHTML = o.items.map(i => { const p = products.find(x => x.id === i.id); if (!p) return ''; return `<div class="oi"><img src="${p.image}" alt="${esc(p.name)}"><div><strong>${esc(p.name)}</strong><span>${esc(p.brand)} · Qty ${i.qty}</span></div><strong>${fmt(p.price * i.qty)}</strong></div>`; }).join('');
+      return `<div class="order-card"><div class="order-top"><div><div class="oid">#${o.id}</div><div class="odate">Placed ${o.date}${o.guestId ? ` · 🆔 ${esc(o.guestId)}` : ''}</div></div><span class="status-badge ${o.status}">${statusLabel[o.status] || o.status}</span></div><div class="track-steps">${stepsHTML}</div><div class="order-items">${itemsHTML}</div><div class="order-total"><span>Total</span><span>${fmt(orderTotal(o))}</span></div></div>`;
+    }
+    function renderTrack(list, emptyMsg) { if (!list || !list.length) { $('trackContent').innerHTML = `<div class="empty"><div><div class="ico"><i data-lucide="package-search"></i></div><h3>${emptyMsg || 'No orders found'}</h3><p>Enter your order number or the email you checked out with.</p></div></div>`; lucide.createIcons(); return; } $('trackContent').innerHTML = list.map(orderCardHTML).join(''); lucide.createIcons(); }
+    function doTrack() {
+      const q = $('trackInput').value.trim().toLowerCase();
+      if (!q) {
+        const guestId = MobileAccessories.getGuestId();
+        const myOrders = account.email ? orders.filter(o => (o.email || '').toLowerCase() === account.email.toLowerCase()) : orders.filter(o => o.guestId === guestId);
+        renderTrack(myOrders, 'No orders yet');
+        return;
+      }
+      const matched = orders.filter(o => o.id.toLowerCase().includes(q) || (o.email || '').toLowerCase().includes(q) || o.guestId?.toLowerCase().includes(q));
+      renderTrack(matched, 'No matching orders');
+    }
+
+    function renderOrders() {
+      const guestId = MobileAccessories.getGuestId();
+      const myOrders = account.email ? orders.filter(o => (o.email || '').toLowerCase() === account.email.toLowerCase()) : orders.filter(o => o.guestId === guestId);
+      $('ordersChip').textContent = myOrders.length;
+      if (!myOrders.length) { $('ordersContent').innerHTML = `<div class="empty"><div><div class="ico"><i data-lucide="package"></i></div><h3>No orders yet</h3><p>Your order history will appear here after your first purchase.</p><button class="btn" id="ordersBrowse">Start shopping</button></div></div>`; lucide.createIcons(); const b = $('ordersBrowse'); if (b) b.addEventListener('click', () => go('store')); return; }
+      $('ordersContent').innerHTML = myOrders.map(orderCardHTML).join('');
+      lucide.createIcons();
+    }
+
+    function switchView(v) { if (v === 'profile') v = 'account'; document.querySelectorAll('.view').forEach(x => x.classList.remove('active')); document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === v)); $(`view-${v}`).classList.add('active'); if (v === 'account') renderAccount(); if (v === 'orders') { renderOrders(); } if (v === 'track') { doTrack(); } if (v === 'wishlist') renderWishlist(); if (v === 'address') { $('addrField').value = account.address || ''; renderAccount(); } history.replaceState(null, '', `#${v}`); }
+
+    function renderSavedAddresses() {
+      const addrs = MobileAccessories.loadAddresses();
+      const list = $('savedAddressesList');
+      if (!addrs.length) {
+        list.innerHTML = '<p id="noSavedAddrMsg" style="color:var(--text-soft);font-size:0.94rem;">No saved addresses yet. Save one during checkout.</p>';
+        return;
+      }
+      list.innerHTML = addrs.map((a, i) => `<div style="padding:14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:10px;display:flex;align-items:center;gap:12px;"><span style="width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent-deep);display:grid;place-items:center;flex:0 0 auto;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i></span><div style="flex:1;min-width:0;"><strong style="font-size:0.9rem;display:block;">${esc(a.firstName || '')} ${esc(a.lastName || '')}</strong><span style="font-size:0.82rem;color:var(--text-soft);display:block;">${esc([a.address, a.city, a.zip].filter(Boolean).join(', '))}</span><span style="font-size:0.76rem;color:var(--text-soft);">${esc(a.phone || '')}${a.email ? ' · ' + esc(a.email) : ''}</span></div><button class="del-addr" data-addr-idx="${i}" style="width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text-soft);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;transition:color 140ms,border-color 140ms;" aria-label="Delete address"><i data-lucide="trash-2" style="width:15px;height:15px;"></i></button></div>`).join('');
+      list.querySelectorAll('.del-addr').forEach(b => b.addEventListener('click', function() {
+        const idx = Number(this.dataset.addrIdx);
+        MobileAccessories.deleteAddress(idx);
+        renderSavedAddresses();
+        MobileAccessories.toast('Address deleted', 'trash-2');
+      }));
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function bind() {
+      $('goStore').addEventListener('click', () => go('store'));
+      $('brandLink').addEventListener('click', () => go('store'));
+      $('brandLink').style.cursor = 'pointer';
+      $('searchLink').addEventListener('click', () => go('search'));
+      $('detailBack').addEventListener('click', closeDetail);
+      $('detailClose').addEventListener('click', closeDetail);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('detailOverlay').classList.contains('open')) closeDetail(); });
+      document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
+      $('accountForm').addEventListener('submit', e => { e.preventDefault(); const first = $('accFirst').value.trim(); const last = $('accLast').value.trim(); const id = account.id || 'user-manual-' + Date.now(); account = { ...account, id, firstName: first, lastName: last, name: [first, last].filter(Boolean).join(' '), email: $('accEmail').value.trim(), phone: $('accPhone').value.trim(), address: $('accAddr').value.trim(), memberSince: account.memberSince || new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }), provider: account.provider || 'manual' }; write(ACCOUNT_KEY, account); MobileAccessories.registerUser({ id: account.id, name: account.name, email: account.email, avatar: account.avatar || '', provider: account.provider || 'manual' }); renderAccount(); toast('Profile saved'); });
+      $('signOut').addEventListener('click', function() {
+        account = { firstName: '', lastName: '', name: '', email: '', phone: '', address: '', memberSince: '' };
+        write(ACCOUNT_KEY, account);
+        // Also sign out from Firebase Auth so session is not restored on reload
+        if (typeof firebase !== 'undefined' && firebase.auth) {
+          firebase.auth().signOut().catch(function(e) { console.warn('Firebase signOut:', e); });
+        }
+        renderAccount();
+        toast('Signed out', 'log-out');
+      });
+      $('addrForm').addEventListener('submit', e => { e.preventDefault(); const val = $('addrField').value.trim(); if (!val) { toast('Enter an address', 'alert-circle'); return; } MobileAccessories.saveAddress({ label: val.substring(0, 40), firstName: account.firstName || '', lastName: account.lastName || '', email: account.email || '', phone: account.phone || '', address: val, city: '', zip: '', country: '' }); $('addrField').value = ''; renderSavedAddresses(); toast('Address saved'); });
+      $('trackBtn').addEventListener('click', doTrack);
+      $('trackInput').addEventListener('keydown', e => { if (e.key === 'Enter') doTrack(); });
+      $('themeToggle').addEventListener('click', MobileAccessories.toggleTheme);
+      $('googleSignIn').addEventListener('click', googleSignIn);
+      window.addEventListener('storage', e => { if (e.key === WISH_KEY) { wishlist = read(WISH_KEY, []); renderWishlist(); } });
+    }
+
+    window.removeWish = removeWish; window.moveToCart = moveToCart;
+    // Capture hash intent IMMEDIATELY (before Firebase init)
+    // so the loader text changes to "Loading track..." instead of "Loading account..."
+    let _pendingViewAction = null;
+    (function() {
+      const h = location.hash.replace('#', '');
+      if (['wishlist','account','profile','orders','track','address'].includes(h) && h !== 'wishlist') {
+        _pendingViewAction = h;
+      }
+    })();
+
+    function fbFadeOut(el) { if (!el) return; el.classList.add('fb-fade'); setTimeout(function(){ el.style.display = 'none'; }, 400); }
+    // 🔥 Firebase-only init — load products & orders from cloud
+    async function firebaseInit() {
+      const loader = document.getElementById('fbLoader');
+      const errorEl = document.getElementById('fbError');
+      // Safety timeout — never leave the loading spinner stuck forever
+      let loaded = false;
+      const safetyTimer = setTimeout(() => {
+        if (!loaded) {
+          if (loader) fbFadeOut(loader);
+          if (errorEl) { errorEl.style.display = 'flex'; errorEl.querySelector('.fberr-msg').textContent = 'Taking too long to load. Check your connection and retry.'; }
+        }
+      }, 8000);
+      try {
+        const [p, o] = await Promise.all([
+          MobileAccessories.loadProductsAsync(),
+          MobileAccessories.loadOrdersAsync()
+        ]);
+        if (p) products = p;
+        if (o) { orders = o; orders.sort((a, b) => (b.createdAt || Date.parse(b.date) || 0) - (a.createdAt || Date.parse(a.date) || 0)); }
+        loaded = true;
+        clearTimeout(safetyTimer);
+        if (loader) fbFadeOut(loader);
+        if (errorEl) errorEl.style.display = 'none';
+        MobileAccessories.applyTheme();
+        renderWishlist(); renderAccount();
+        if (!account.email) { renderTrack([], 'Sign in to track orders'); } else { renderTrack(orders.filter(o => (o.email || '').toLowerCase() === account.email.toLowerCase()), 'No orders yet'); }
+        // 🔥 Real-time order updates — admin status changes reflect instantly (works for signed-in AND guest customers)
+        if (MobileAccessories.isFirebaseReady()) {
+          MobileAccessories.subscribeOrders(allOrders => {
+            orders = allOrders || [];
+            orders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            // Re-render active order views — renderOrders()/doTrack() handle email OR guestId internally
+            if ($('view-orders').classList.contains('active')) renderOrders();
+            if ($('view-track').classList.contains('active')) doTrack();
+            // Always update the Orders chip regardless of active view
+            const guestId = MobileAccessories.getGuestId();
+            const mine = account.email ? orders.filter(o => (o.email || '').toLowerCase() === account.email.toLowerCase()) : orders.filter(o => o.guestId === guestId);
+            $('ordersChip').textContent = mine.length;
+          });
+        }
+        // Apply pending hash view — switches to correct tab AFTER Firebase data is loaded
+        // This prevents the "No orders" flash that happened when switchView ran with empty data
+        if (_pendingViewAction) {
+          switchView(_pendingViewAction);
+          _pendingViewAction = null;
+        }
+      } catch (e) {
+        console.error('[Account] Firebase init failed:', e);
+        clearTimeout(safetyTimer);
+        if (loader) fbFadeOut(loader);
+        if (errorEl) { errorEl.style.display = 'flex'; errorEl.querySelector('.fberr-msg').textContent = e.message || 'Failed to connect' }
+      }
+    }
+    firebaseInit();
+    bind();  // Always runs — event listeners don't depend on render state
+    lucide.createIcons();
+  </script>
+</body>
+</html>
